@@ -145,10 +145,11 @@ describe('FastComments SSO', () => {
 
       assert.strictEqual(typeof token, 'string');
       const parsed = JSON.parse(token);
-      assert.strictEqual(parsed.email, mockSimpleUser.email);
-      assert.strictEqual(parsed.username, mockSimpleUser.username);
-      assert.strictEqual(parsed.loginURL, mockConfig.loginURL);
-      assert.strictEqual(parsed.logoutURL, mockConfig.logoutURL);
+      assert.deepStrictEqual(parsed, {
+        simpleSSOUser: mockSimpleUser,
+        loginURL: mockConfig.loginURL,
+        logoutURL: mockConfig.logoutURL
+      });
     });
 
     it('should cache tokens', () => {
@@ -183,7 +184,7 @@ describe('FastComments SSO', () => {
       assert.strictEqual(typeof token, 'string');
       if (typeof token === 'string') {
         const parsed = JSON.parse(token);
-        assert.strictEqual(parsed.email, mockSimpleUser.email);
+        assert.strictEqual(parsed.simpleSSOUser.email, mockSimpleUser.email);
       }
     });
   });
@@ -235,7 +236,7 @@ describe('FastComments SSO', () => {
       assert.strictEqual(sso.isSimple(), true);
       const token = sso.createToken();
       const parsed = JSON.parse(token);
-      assert.strictEqual(parsed.email, mockSimpleUser.email);
+      assert.strictEqual(parsed.simpleSSOUser.email, mockSimpleUser.email);
     });
   });
 
@@ -264,7 +265,7 @@ describe('FastComments SSO', () => {
       
       assert.strictEqual(typeof token, 'string');
       const parsed = JSON.parse(token);
-      assert.strictEqual(parsed.email, mockSimpleUser.email);
+      assert.strictEqual(parsed.simpleSSOUser.email, mockSimpleUser.email);
     });
 
     it('should throw error when getToken called with no data', () => {

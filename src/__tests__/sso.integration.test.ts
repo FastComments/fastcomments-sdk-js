@@ -9,7 +9,19 @@ import {
   DefaultApi,
   Configuration
 } from '../server';
+import { ResponseError } from '../generated/src/runtime';
 import { API_KEY, TENANT_ID, BASE_URL } from './env';
+
+function hasErrorStatus(expectedStatus?: number) {
+  return (error: unknown) => {
+    assert.ok(error instanceof ResponseError, `Expected a ResponseError, got: ${error}`);
+    if (expectedStatus !== undefined) {
+      assert.strictEqual(error.response.status, expectedStatus);
+    }
+    assert.ok(error.response.status >= 400, `Expected error status >= 400, got: ${error.response.status}`);
+    return true;
+  };
+}
 
 // Test against the real FastComments API
 describe('FastComments SSO Integration Tests', () => {
@@ -58,204 +70,123 @@ describe('FastComments SSO Integration Tests', () => {
   describe('Secure SSO API Integration', () => {
     it('should work with PublicApi.getCommentsPublic using secure SSO', async () => {
       const sso = FastCommentsSSO.createSecure(API_KEY, mockSecureUser);
-      const ssoConfig = sso.prepareToSend();
 
-      try {
-        const response = await publicApi.getCommentsPublic({
-          tenantId: TENANT_ID,
-          urlId: 'sdk-test-page-secure',
-          sso: JSON.stringify(ssoConfig)
-        });
+      const response = await publicApi.getCommentsPublic({
+        tenantId: TENANT_ID,
+        urlId: 'sdk-test-page-secure',
+        sso: JSON.stringify(sso.prepareToSend())
+      });
 
-        assert.ok(response);
-        assert.ok(response.comments !== undefined);
-      } catch (error: any) {
-        // Check if it's a known/expected error vs a real failure
-        if (error.status === 404) {
-          // Page not found is acceptable for test
-          assert.strictEqual(error.status, 404);
-        } else if (error.status === 401) {
-          // Auth error might indicate API key issues
-          console.warn('Auth error - check API key and tenant ID');
-          assert.strictEqual(error.status, 401);
-        } else {
-          throw error;
-        }
-      }
+      assert.ok(response.comments !== undefined);
+      // A token the server does not recognize yields an anonymous user with no username.
+      assert.strictEqual(response.user?.username, mockSecureUser.username);
     });
 
-    it('should work with DefaultApi.getComments using secure SSO', async () => {
-      try {
-        const response = await defaultApi.getComments({
-          tenantId: TENANT_ID,
-          urlId: 'sdk-test-page-secure-admin',
-          contextUserId: mockSecureUser.id // so blocked/flagged comments are handled etc
-        });
+    it('should work with DefaultApi.getComments', async () => {
+      const response = await defaultApi.getComments({
+        tenantId: TENANT_ID,
+        urlId: 'sdk-test-page-secure-admin'
+      });
 
-        assert.ok(response);
-        assert.ok(response.comments !== undefined);
-      } catch (error: any) {
-        if (error.status === 404 || error.status === 401) {
-          assert.ok([404, 401].includes(error.status));
-        } else {
-          throw error;
-        }
-      }
+      assert.ok(response.comments !== undefined);
     });
 
     it('should create comment with secure SSO', async () => {
       const sso = FastCommentsSSO.createSecure(API_KEY, mockSecureUser);
-      const ssoConfig = sso.prepareToSend();
 
-      try {
-        const response = await publicApi.createCommentPublic({
-          tenantId: TENANT_ID,
-          urlId: 'sdk-test-page-secure-comment',
-          broadcastId: `test-${Date.now()}`,
-          commentData: {
-            comment: 'Test comment with secure SSO from Node.js SDK',
-            date: Date.now(),
-            commenterName: mockSecureUser.username,
-            url: 'https://example.com/test-page',
-            urlId: 'sdk-test-page-secure-comment'
-          },
-          sso: JSON.stringify(ssoConfig)
-        });
+      const response = await publicApi.createCommentPublic({
+        tenantId: TENANT_ID,
+        urlId: 'sdk-test-page-secure-comment',
+        broadcastId: `test-${Date.now()}`,
+        commentData: {
+          comment: 'Test comment with secure SSO from Node.js SDK',
+          date: Date.now(),
+          commenterName: mockSecureUser.username,
+          url: 'https://example.com/test-page',
+          urlId: 'sdk-test-page-secure-comment'
+        },
+        sso: JSON.stringify(sso.prepareToSend())
+      });
 
-        assert.ok(response);
-        // Response structure is directly the API response
-        if (response && typeof response === 'object') {
-          const responseData = response as any;
-          // Response has structure: { status: "success", comment: { commentHTML: "..." } }
-          if (responseData.comment && responseData.comment.commentHTML) {
-            assert.ok(responseData.comment.commentHTML.includes('Test comment with secure SSO'));
-          }
-        }
-      } catch (error: any) {
-        // Accept certain expected errors in test environment
-        if (error.status === 401 || error.status === 403 || error.status === 422) {
-          assert.ok([401, 403, 422].includes(error.status));
-        } else {
-          throw error;
-        }
-      }
+      assert.ok(response.comment.commentHTML.includes('Test comment with secure SSO'));
+      assert.strictEqual(response.user?.username, mockSecureUser.username);
     });
   });
 
   describe('Simple SSO API Integration', () => {
     it('should work with PublicApi.getCommentsPublic using simple SSO', async () => {
       const sso = FastCommentsSSO.createSimple(mockSimpleUser);
-      const ssoToken = sso.createToken();
 
-      try {
-        const response = await publicApi.getCommentsPublic({
-          tenantId: TENANT_ID,
-          urlId: 'sdk-test-page-simple',
-          sso: ssoToken
-        });
+      const response = await publicApi.getCommentsPublic({
+        tenantId: TENANT_ID,
+        urlId: 'sdk-test-page-simple',
+        sso: sso.createToken()
+      });
 
-        assert.ok(response);
-        assert.ok(response.comments !== undefined);
-      } catch (error: any) {
-        if (error.status === 404 || error.status === 401) {
-          assert.ok([404, 401].includes(error.status));
-        } else {
-          throw error;
-        }
-      }
+      assert.ok(response.comments !== undefined);
+      assert.strictEqual(response.user?.username, mockSimpleUser.username);
     });
 
     it('should create comment with simple SSO', async () => {
-      const sso = FastCommentsSSO.createSimple(mockSimpleUser);
-      const ssoToken = sso.createToken();
+      const sso = FastCommentsSSO.createSimple(mockSimpleUser, { loginURL: '/login', logoutURL: '/logout' });
 
-      try {
-        const response = await publicApi.createCommentPublic({
-          tenantId: TENANT_ID,
-          urlId: 'sdk-test-page-simple-comment',
-          broadcastId: `simple-test-${Date.now()}`,
-          commentData: {
-            comment: 'Test comment with simple SSO from Node.js SDK',
-            date: Date.now(),
-            commenterName: mockSimpleUser.username,
-            commenterEmail: mockSimpleUser.email,
-            url: 'https://example.com/test-page',
-            urlId: 'sdk-test-page-simple-comment'
-          },
-          sso: ssoToken
-        });
+      const response = await publicApi.createCommentPublic({
+        tenantId: TENANT_ID,
+        urlId: 'sdk-test-page-simple-comment',
+        broadcastId: `simple-test-${Date.now()}`,
+        commentData: {
+          comment: 'Test comment with simple SSO from Node.js SDK',
+          date: Date.now(),
+          commenterName: mockSimpleUser.username,
+          url: 'https://example.com/test-page',
+          urlId: 'sdk-test-page-simple-comment'
+        },
+        sso: sso.createToken()
+      });
 
-        assert.ok(response);
-        // Response structure is directly the API response
-        if (response && typeof response === 'object') {
-          const responseData = response as any;
-          // Response has structure: { status: "success", comment: { commentHTML: "..." } }
-          if (responseData.comment && responseData.comment.commentHTML) {
-            assert.ok(responseData.comment.commentHTML.includes('Test comment with simple SSO'));
-          }
-        }
-      } catch (error: any) {
-        if (error.status === 401 || error.status === 403 || error.status === 422) {
-          assert.ok([401, 403, 422].includes(error.status));
-        } else {
-          throw error;
-        }
-      }
+      assert.ok(response.comment.commentHTML.includes('Test comment with simple SSO'));
+      assert.strictEqual(response.user?.username, mockSimpleUser.username);
     });
   });
 
   describe('SDK Integration', () => {
     it('should authenticate with DefaultApi using API key', async () => {
-      try {
-        const response = await sdk.defaultApi.getComments({
-          tenantId: TENANT_ID,
-          urlId: 'test-page'
-        });
+      const response = await sdk.defaultApi.getComments({
+        tenantId: TENANT_ID,
+        urlId: 'test-page'
+      });
 
-        assert.ok(response);
-      } catch (error: any) {
-        // API key might not have user search permissions, which is OK
-        if (error.status === 401 || error.status === 403) {
-          assert.ok([401, 403].includes(error.status));
-        } else {
-          throw error;
-        }
-      }
+      assert.ok(response.comments !== undefined);
     });
   });
 
   describe('Error Handling', () => {
-    it('should handle invalid tenant ID gracefully', async () => {
+    it('should reject an invalid tenant ID', async () => {
       const sso = FastCommentsSSO.createSecure(API_KEY, mockSecureUser);
-      const ssoConfig = sso.prepareToSend();
 
-      try {
-        await publicApi.getCommentsPublic({
-          tenantId: 'invalid-tenant-id',
-          urlId: 'test-page',
-          sso: JSON.stringify(ssoConfig)
-        });
-        assert.fail('Expected API call to throw an error for invalid tenant ID');
-      } catch (error: any) {
-        const status = error.response?.status || error.status;
-        assert.ok(status, 'Error should have a status property');
-        assert.ok(status >= 400, `Expected error status >= 400, got: ${status}`);
-      }
+      await assert.rejects(publicApi.getCommentsPublic({
+        tenantId: 'invalid-tenant-id',
+        urlId: 'test-page',
+        sso: JSON.stringify(sso.prepareToSend())
+      }), hasErrorStatus());
     });
 
-    it('should handle malformed SSO data gracefully', async () => {
-      try {
-        await publicApi.getCommentsPublic({
-          tenantId: TENANT_ID,
-          urlId: 'test-page',
-          sso: 'invalid-sso-data'
-        });
-        assert.fail('Expected API call to throw an error for malformed SSO data');
-      } catch (error: any) {
-        const status = error.response?.status || error.status;
-        assert.ok(status, 'Error should have a status property');
-        assert.ok(status >= 400, `Expected error status >= 400, got: ${status}`);
-      }
+    it('should reject malformed SSO data', async () => {
+      await assert.rejects(publicApi.getCommentsPublic({
+        tenantId: TENANT_ID,
+        urlId: 'test-page',
+        sso: 'invalid-sso-data'
+      }), hasErrorStatus());
+    });
+
+    it('should reject a token signed with the wrong key', async () => {
+      const sso = FastCommentsSSO.createSecure('not-the-api-key', mockSecureUser);
+
+      await assert.rejects(publicApi.getCommentsPublic({
+        tenantId: TENANT_ID,
+        urlId: 'sdk-test-page-secure',
+        sso: JSON.stringify(sso.prepareToSend())
+      }), hasErrorStatus(401));
     });
   });
 });

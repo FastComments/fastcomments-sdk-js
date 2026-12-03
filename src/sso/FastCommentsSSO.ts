@@ -88,9 +88,9 @@ export class FastCommentsSSO {
     }
 
     if (this.simpleSSOUserData) {
-      // For simple SSO, return the user data with auth URLs
+      // The server only reads a simple SSO user under simpleSSOUser.
       const tokenData = {
-        ...this.simpleSSOUserData,
+        simpleSSOUser: this.simpleSSOUserData,
         ...this.config
       };
       this.cachedToken = JSON.stringify(tokenData);
