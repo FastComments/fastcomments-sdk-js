@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Moderator } from './Moderator';
+import type { APIModerator } from './APIModerator';
 import {
-    ModeratorFromJSON,
-    ModeratorFromJSONTyped,
-    ModeratorToJSON,
-    ModeratorToJSONTyped,
-} from './Moderator';
+    APIModeratorFromJSON,
+    APIModeratorFromJSONTyped,
+    APIModeratorToJSON,
+    APIModeratorToJSONTyped,
+} from './APIModerator';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface CreateModeratorResponse {
     status: APIStatus;
     /**
      * 
-     * @type {Moderator}
+     * @type {APIModerator}
      * @memberof CreateModeratorResponse
      */
-    moderator: Moderator;
+    moderator: APIModerator;
 }
 
 
@@ -70,7 +70,7 @@ export function CreateModeratorResponseFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'moderator': ModeratorFromJSON(json['moderator']),
+        'moderator': APIModeratorFromJSON(json['moderator']),
     };
 }
 
@@ -86,7 +86,7 @@ export function CreateModeratorResponseToJSONTyped(value?: CreateModeratorRespon
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'moderator': ModeratorToJSON(value['moderator']),
+        'moderator': APIModeratorToJSON(value['moderator']),
     };
 }
 

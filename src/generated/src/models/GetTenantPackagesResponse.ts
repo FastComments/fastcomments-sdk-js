@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { TenantPackage } from './TenantPackage';
+import type { APITenantPackage } from './APITenantPackage';
 import {
-    TenantPackageFromJSON,
-    TenantPackageFromJSONTyped,
-    TenantPackageToJSON,
-    TenantPackageToJSONTyped,
-} from './TenantPackage';
+    APITenantPackageFromJSON,
+    APITenantPackageFromJSONTyped,
+    APITenantPackageToJSON,
+    APITenantPackageToJSONTyped,
+} from './APITenantPackage';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetTenantPackagesResponse {
     status: APIStatus;
     /**
      * 
-     * @type {Array<TenantPackage>}
+     * @type {Array<APITenantPackage>}
      * @memberof GetTenantPackagesResponse
      */
-    tenantPackages: Array<TenantPackage>;
+    tenantPackages: Array<APITenantPackage>;
 }
 
 
@@ -70,7 +70,7 @@ export function GetTenantPackagesResponseFromJSONTyped(json: any, ignoreDiscrimi
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'tenantPackages': ((json['tenantPackages'] as Array<any>).map(TenantPackageFromJSON)),
+        'tenantPackages': ((json['tenantPackages'] as Array<any>).map(APITenantPackageFromJSON)),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetTenantPackagesResponseToJSONTyped(value?: GetTenantPackagesRe
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'tenantPackages': ((value['tenantPackages'] as Array<any>).map(TenantPackageToJSON)),
+        'tenantPackages': ((value['tenantPackages'] as Array<any>).map(APITenantPackageToJSON)),
     };
 }
 

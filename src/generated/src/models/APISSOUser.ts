@@ -36,109 +36,109 @@ export interface APISSOUser {
      * @type {string}
      * @memberof APISSOUser
      */
-    websiteUrl: string;
+    websiteUrl?: string | null;
     /**
      * 
      * @type {string}
      * @memberof APISSOUser
      */
-    email: string;
+    email?: string | null;
     /**
      * 
      * @type {number}
      * @memberof APISSOUser
      */
-    signUpDate: number;
+    signUpDate?: number;
     /**
      * 
      * @type {string}
      * @memberof APISSOUser
      */
-    createdFromUrlId: string;
+    createdFromUrlId?: string | null;
     /**
      * 
      * @type {number}
      * @memberof APISSOUser
      */
-    loginCount: number;
+    loginCount?: number;
     /**
      * 
      * @type {string}
      * @memberof APISSOUser
      */
-    avatarSrc: string;
+    avatarSrc?: string | null;
     /**
      * 
      * @type {boolean}
      * @memberof APISSOUser
      */
-    optedInNotifications: boolean;
+    optedInNotifications?: boolean | null;
     /**
      * 
      * @type {boolean}
      * @memberof APISSOUser
      */
-    optedInSubscriptionNotifications: boolean;
+    optedInSubscriptionNotifications?: boolean | null;
     /**
      * 
      * @type {string}
      * @memberof APISSOUser
      */
-    displayLabel: string;
+    displayLabel?: string | null;
     /**
      * 
      * @type {string}
      * @memberof APISSOUser
      */
-    displayName: string;
+    displayName?: string | null;
     /**
      * 
      * @type {boolean}
      * @memberof APISSOUser
      */
-    isAccountOwner?: boolean;
+    isAccountOwner?: boolean | null;
     /**
      * 
      * @type {boolean}
      * @memberof APISSOUser
      */
-    isAdminAdmin?: boolean;
+    isAdminAdmin?: boolean | null;
     /**
      * 
      * @type {boolean}
      * @memberof APISSOUser
      */
-    isCommentModeratorAdmin?: boolean;
+    isCommentModeratorAdmin?: boolean | null;
     /**
      * 
      * @type {boolean}
      * @memberof APISSOUser
      */
-    isProfileActivityPrivate?: boolean;
+    isProfileActivityPrivate?: boolean | null;
     /**
      * 
      * @type {boolean}
      * @memberof APISSOUser
      */
-    isProfileCommentsPrivate?: boolean;
+    isProfileCommentsPrivate?: boolean | null;
     /**
      * 
      * @type {boolean}
      * @memberof APISSOUser
      */
-    isProfileDMDisabled?: boolean;
+    isProfileDMDisabled?: boolean | null;
     /**
      * 
      * @type {boolean}
      * @memberof APISSOUser
      */
-    hasBlockedUsers?: boolean;
+    hasBlockedUsers?: boolean | null;
     /**
      * 
      * @type {Array<string>}
      * @memberof APISSOUser
      */
-    groupIds?: Array<string>;
+    groupIds?: Array<string> | null;
 }
 
 /**
@@ -147,16 +147,6 @@ export interface APISSOUser {
 export function instanceOfAPISSOUser(value: object): value is APISSOUser {
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('username' in value) || value['username'] === undefined) return false;
-    if (!('websiteUrl' in value) || value['websiteUrl'] === undefined) return false;
-    if (!('email' in value) || value['email'] === undefined) return false;
-    if (!('signUpDate' in value) || value['signUpDate'] === undefined) return false;
-    if (!('createdFromUrlId' in value) || value['createdFromUrlId'] === undefined) return false;
-    if (!('loginCount' in value) || value['loginCount'] === undefined) return false;
-    if (!('avatarSrc' in value) || value['avatarSrc'] === undefined) return false;
-    if (!('optedInNotifications' in value) || value['optedInNotifications'] === undefined) return false;
-    if (!('optedInSubscriptionNotifications' in value) || value['optedInSubscriptionNotifications'] === undefined) return false;
-    if (!('displayLabel' in value) || value['displayLabel'] === undefined) return false;
-    if (!('displayName' in value) || value['displayName'] === undefined) return false;
     return true;
 }
 
@@ -172,16 +162,16 @@ export function APISSOUserFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         
         'id': json['id'],
         'username': json['username'],
-        'websiteUrl': json['websiteUrl'],
-        'email': json['email'],
-        'signUpDate': json['signUpDate'],
-        'createdFromUrlId': json['createdFromUrlId'],
-        'loginCount': json['loginCount'],
-        'avatarSrc': json['avatarSrc'],
-        'optedInNotifications': json['optedInNotifications'],
-        'optedInSubscriptionNotifications': json['optedInSubscriptionNotifications'],
-        'displayLabel': json['displayLabel'],
-        'displayName': json['displayName'],
+        'websiteUrl': json['websiteUrl'] == null ? undefined : json['websiteUrl'],
+        'email': json['email'] == null ? undefined : json['email'],
+        'signUpDate': json['signUpDate'] == null ? undefined : json['signUpDate'],
+        'createdFromUrlId': json['createdFromUrlId'] == null ? undefined : json['createdFromUrlId'],
+        'loginCount': json['loginCount'] == null ? undefined : json['loginCount'],
+        'avatarSrc': json['avatarSrc'] == null ? undefined : json['avatarSrc'],
+        'optedInNotifications': json['optedInNotifications'] == null ? undefined : json['optedInNotifications'],
+        'optedInSubscriptionNotifications': json['optedInSubscriptionNotifications'] == null ? undefined : json['optedInSubscriptionNotifications'],
+        'displayLabel': json['displayLabel'] == null ? undefined : json['displayLabel'],
+        'displayName': json['displayName'] == null ? undefined : json['displayName'],
         'isAccountOwner': json['isAccountOwner'] == null ? undefined : json['isAccountOwner'],
         'isAdminAdmin': json['isAdminAdmin'] == null ? undefined : json['isAdminAdmin'],
         'isCommentModeratorAdmin': json['isCommentModeratorAdmin'] == null ? undefined : json['isCommentModeratorAdmin'],

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { APIUserBadgeProgress } from './APIUserBadgeProgress';
+import {
+    APIUserBadgeProgressFromJSON,
+    APIUserBadgeProgressFromJSONTyped,
+    APIUserBadgeProgressToJSON,
+    APIUserBadgeProgressToJSONTyped,
+} from './APIUserBadgeProgress';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -20,13 +27,6 @@ import {
     APIStatusToJSON,
     APIStatusToJSONTyped,
 } from './APIStatus';
-import type { UserBadgeProgress } from './UserBadgeProgress';
-import {
-    UserBadgeProgressFromJSON,
-    UserBadgeProgressFromJSONTyped,
-    UserBadgeProgressToJSON,
-    UserBadgeProgressToJSONTyped,
-} from './UserBadgeProgress';
 
 /**
  * 
@@ -42,10 +42,10 @@ export interface APIGetUserBadgeProgressResponse {
     status: APIStatus;
     /**
      * 
-     * @type {UserBadgeProgress}
+     * @type {APIUserBadgeProgress}
      * @memberof APIGetUserBadgeProgressResponse
      */
-    userBadgeProgress: UserBadgeProgress;
+    userBadgeProgress: APIUserBadgeProgress;
 }
 
 
@@ -70,7 +70,7 @@ export function APIGetUserBadgeProgressResponseFromJSONTyped(json: any, ignoreDi
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'userBadgeProgress': UserBadgeProgressFromJSON(json['userBadgeProgress']),
+        'userBadgeProgress': APIUserBadgeProgressFromJSON(json['userBadgeProgress']),
     };
 }
 
@@ -86,7 +86,7 @@ export function APIGetUserBadgeProgressResponseToJSONTyped(value?: APIGetUserBad
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'userBadgeProgress': UserBadgeProgressToJSON(value['userBadgeProgress']),
+        'userBadgeProgress': APIUserBadgeProgressToJSON(value['userBadgeProgress']),
     };
 }
 

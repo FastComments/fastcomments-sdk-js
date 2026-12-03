@@ -2918,58 +2918,26 @@
 				],
 				"type": "object"
 			},
-			"TenantBadge": {
+			"ModerationTenantBadge": {
 				"properties": {
-					"_id": {
-						"type": "string"
-					},
-					"tenantId": {
-						"type": "string"
-					},
-					"createdByUserId": {
-						"type": "string"
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"enabled": {
-						"type": "boolean"
-					},
-					"urlId": {
+					"replacesBadgeId": {
 						"type": "string",
 						"nullable": true
 					},
-					"type": {
-						"type": "number",
-						"format": "double"
-					},
-					"threshold": {
-						"type": "number",
-						"format": "double"
-					},
-					"uses": {
-						"type": "number",
-						"format": "double"
-					},
-					"name": {
-						"type": "string"
-					},
-					"description": {
-						"type": "string"
-					},
-					"displayLabel": {
-						"type": "string"
-					},
-					"displaySrc": {
-						"type": "string",
+					"isAwaitingDeletion": {
+						"type": "boolean",
 						"nullable": true
 					},
-					"backgroundColor": {
-						"type": "string",
+					"isAwaitingReprocess": {
+						"type": "boolean",
 						"nullable": true
 					},
-					"borderColor": {
+					"veteranUserThresholdMillis": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"cssClass": {
 						"type": "string",
 						"nullable": true
 					},
@@ -2977,44 +2945,72 @@
 						"type": "string",
 						"nullable": true
 					},
-					"cssClass": {
+					"borderColor": {
 						"type": "string",
 						"nullable": true
 					},
-					"veteranUserThresholdMillis": {
+					"backgroundColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"displaySrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"name": {
+						"type": "string",
+						"nullable": true
+					},
+					"uses": {
 						"type": "number",
 						"format": "double",
 						"nullable": true
 					},
-					"isAwaitingReprocess": {
-						"type": "boolean"
+					"threshold": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
 					},
-					"isAwaitingDeletion": {
-						"type": "boolean"
+					"type": {
+						"type": "number",
+						"format": "double"
 					},
-					"replacesBadgeId": {
+					"urlId": {
 						"type": "string",
 						"nullable": true
+					},
+					"enabled": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"createdByUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"tenantId": {
+						"type": "string"
+					},
+					"_id": {
+						"type": "string"
 					}
 				},
 				"required": [
-					"_id",
-					"tenantId",
-					"createdByUserId",
-					"createdAt",
-					"enabled",
-					"type",
-					"threshold",
-					"uses",
-					"name",
-					"description",
 					"displayLabel",
-					"displaySrc",
-					"backgroundColor",
-					"borderColor",
-					"textColor",
-					"isAwaitingReprocess",
-					"isAwaitingDeletion"
+					"type",
+					"tenantId",
+					"_id"
 				],
 				"type": "object"
 			},
@@ -3022,7 +3018,7 @@
 				"properties": {
 					"badges": {
 						"items": {
-							"$ref": "#/components/schemas/TenantBadge"
+							"$ref": "#/components/schemas/ModerationTenantBadge"
 						},
 						"type": "array"
 					},
@@ -3036,51 +3032,18 @@
 				],
 				"type": "object"
 			},
-			"UserBadge": {
+			"ModerationUserBadge": {
 				"properties": {
-					"_id": {
-						"type": "string"
-					},
-					"userId": {
-						"type": "string"
-					},
-					"badgeId": {
-						"type": "string"
-					},
-					"fromTenantId": {
-						"type": "string"
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"type": {
+					"order": {
 						"type": "integer",
-						"format": "int32"
-					},
-					"threshold": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"description": {
-						"type": "string"
-					},
-					"displayLabel": {
-						"type": "string"
-					},
-					"displaySrc": {
-						"type": "string",
+						"format": "int32",
 						"nullable": true
 					},
-					"backgroundColor": {
-						"type": "string",
+					"displayedOnComments": {
+						"type": "boolean",
 						"nullable": true
 					},
-					"borderColor": {
-						"type": "string",
-						"nullable": true
-					},
-					"textColor": {
+					"urlId": {
 						"type": "string",
 						"nullable": true
 					},
@@ -3088,39 +3051,73 @@
 						"type": "string",
 						"nullable": true
 					},
+					"textColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"borderColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"backgroundColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"displaySrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
 					"veteranUserThresholdMillis": {
 						"type": "integer",
-						"format": "int64"
+						"format": "int64",
+						"nullable": true
 					},
-					"displayedOnComments": {
-						"type": "boolean"
+					"threshold": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
 					},
 					"receivedAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
-					"order": {
+					"createdAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"type": {
 						"type": "integer",
 						"format": "int32"
 					},
-					"urlId": {
-						"type": "string",
-						"nullable": true
+					"fromTenantId": {
+						"type": "string"
+					},
+					"badgeId": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"_id": {
+						"type": "string"
 					}
 				},
 				"required": [
-					"_id",
-					"userId",
-					"badgeId",
-					"fromTenantId",
-					"createdAt",
-					"type",
-					"threshold",
-					"description",
 					"displayLabel",
-					"veteranUserThresholdMillis",
-					"displayedOnComments",
-					"receivedAt"
+					"type",
+					"fromTenantId",
+					"badgeId",
+					"userId",
+					"_id"
 				],
 				"type": "object"
 			},
@@ -3128,7 +3125,7 @@
 				"properties": {
 					"badges": {
 						"items": {
-							"$ref": "#/components/schemas/UserBadge"
+							"$ref": "#/components/schemas/ModerationUserBadge"
 						},
 						"type": "array"
 					},
@@ -4262,7 +4259,7 @@
 					}
 				]
 			},
-			"Pick_CommentPoll.options-or-totalVotes-or-closesAt_": {
+			"CommentPollUpdate": {
 				"properties": {
 					"options": {
 						"items": {
@@ -4276,18 +4273,15 @@
 					},
 					"closesAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					}
 				},
 				"required": [
 					"options",
 					"totalVotes"
 				],
-				"type": "object",
-				"description": "From T, pick a set of properties whose keys are in the union K"
-			},
-			"CommentPollUpdate": {
-				"$ref": "#/components/schemas/Pick_CommentPoll.options-or-totalVotes-or-closesAt_"
+				"type": "object"
 			},
 			"Record_string._before-string-or-null--after-string-or-null__": {
 				"properties": {},
@@ -4393,6 +4387,76 @@
 				},
 				"required": [
 					"type"
+				],
+				"type": "object"
+			},
+			"SaveCustomEmailTemplateResponse": {
+				"properties": {
+					"status": {
+						"$ref": "#/components/schemas/APIStatus"
+					},
+					"id": {
+						"type": "string",
+						"description": "Set when a template was created."
+					}
+				},
+				"required": [
+					"status"
+				],
+				"type": "object"
+			},
+			"Record_string.Record_string.string__": {
+				"properties": {},
+				"additionalProperties": {
+					"$ref": "#/components/schemas/Record_string.string_"
+				},
+				"type": "object",
+				"description": "Construct a type with a set of properties K of type T"
+			},
+			"SaveCustomEmailTemplateData": {
+				"properties": {
+					"id": {
+						"type": "string",
+						"description": "\"new\" to create."
+					},
+					"emailTemplateId": {
+						"type": "string"
+					},
+					"displayName": {
+						"type": "string"
+					},
+					"domain": {
+						"type": "string",
+						"nullable": true
+					},
+					"ejs": {
+						"type": "string"
+					},
+					"translationOverridesByLocale": {
+						"$ref": "#/components/schemas/Record_string.Record_string.string__"
+					},
+					"testData": {},
+					"verifiedRedirectUrl": {
+						"type": "string",
+						"nullable": true
+					}
+				},
+				"required": [
+					"id",
+					"emailTemplateId",
+					"displayName",
+					"ejs"
+				],
+				"type": "object"
+			},
+			"SaveCustomEmailTemplateParams": {
+				"properties": {
+					"viewTemplate": {
+						"$ref": "#/components/schemas/SaveCustomEmailTemplateData"
+					}
+				},
+				"required": [
+					"viewTemplate"
 				],
 				"type": "object"
 			},
@@ -4519,33 +4583,260 @@
 				],
 				"type": "object"
 			},
-			"Pick_GetCommentsResponse.Exclude_keyofGetCommentsResponse.lastGenDate-or-pageNumber__": {
-				"properties": {},
-				"additionalProperties": {},
-				"type": "object",
-				"description": "From T, pick a set of properties whose keys are in the union K"
-			},
-			"Omit_GetCommentsResponse.lastGenDate-or-pageNumber_": {
-				"$ref": "#/components/schemas/Pick_GetCommentsResponse.Exclude_keyofGetCommentsResponse.lastGenDate-or-pageNumber__",
-				"description": "Construct a type with the properties of T except for those in type K."
+			"PublicCommentWithPage": {
+				"properties": {
+					"_id": {
+						"type": "string"
+					},
+					"userId": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/UserId"
+							}
+						],
+						"nullable": true
+					},
+					"commenterName": {
+						"type": "string"
+					},
+					"commenterLink": {
+						"type": "string",
+						"nullable": true
+					},
+					"commentHTML": {
+						"type": "string"
+					},
+					"parentId": {
+						"type": "string",
+						"nullable": true
+					},
+					"date": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"votes": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"votesUp": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"votesDown": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"verified": {
+						"type": "boolean"
+					},
+					"avatarSrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"hasImages": {
+						"type": "boolean"
+					},
+					"isByAdmin": {
+						"type": "boolean"
+					},
+					"isByModerator": {
+						"type": "boolean"
+					},
+					"isPinned": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isLocked": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string",
+						"nullable": true
+					},
+					"rating": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"badges": {
+						"items": {
+							"$ref": "#/components/schemas/CommentUserBadgeInfo"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"viewCount": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"isDeleted": {
+						"type": "boolean"
+					},
+					"isDeletedUser": {
+						"type": "boolean"
+					},
+					"isSpam": {
+						"type": "boolean"
+					},
+					"anonUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"feedbackIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"poll": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/CommentPoll"
+							}
+						],
+						"nullable": true
+					},
+					"requiresVerification": {
+						"type": "boolean"
+					},
+					"editKey": {
+						"type": "string"
+					},
+					"approved": {
+						"type": "boolean"
+					},
+					"tenantId": {
+						"type": "string"
+					},
+					"urlId": {
+						"type": "string"
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"pageTitle": {
+						"type": "string",
+						"nullable": true
+					},
+					"isBlocked": {
+						"type": "boolean"
+					},
+					"isFlagged": {
+						"type": "boolean"
+					},
+					"isVotedUp": {
+						"type": "boolean"
+					},
+					"isVotedDown": {
+						"type": "boolean"
+					},
+					"myVoteId": {
+						"type": "string"
+					},
+					"myPollVotes": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"description": "Ids of the options the current viewer voted for on this comment's poll. Only set when polls are enabled and they have voted."
+					},
+					"isUnread": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"_id",
+					"commenterName",
+					"commentHTML",
+					"date",
+					"verified"
+				],
+				"type": "object"
 			},
 			"GetCommentsForUserResponse": {
-				"allOf": [
-					{
-						"$ref": "#/components/schemas/Omit_GetCommentsResponse.lastGenDate-or-pageNumber_"
+				"properties": {
+					"status": {
+						"type": "string"
 					},
-					{
-						"properties": {
-							"moderatingTenantIds": {
-								"items": {
-									"type": "string"
-								},
-								"type": "array"
-							}
+					"code": {
+						"type": "string"
+					},
+					"reason": {
+						"type": "string"
+					},
+					"comments": {
+						"items": {
+							"$ref": "#/components/schemas/PublicCommentWithPage"
 						},
-						"type": "object"
+						"type": "array"
+					},
+					"user": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/UserSessionInfo"
+							}
+						],
+						"nullable": true
+					},
+					"includesPastPages": {
+						"type": "boolean"
+					},
+					"isDemo": {
+						"type": "boolean",
+						"enum": [
+							true
+						],
+						"nullable": false
+					},
+					"customConfig": {
+						"$ref": "#/components/schemas/CustomConfigParameters"
+					},
+					"commentCount": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"isWhiteLabeled": {
+						"type": "boolean"
+					},
+					"isSiteAdmin": {
+						"type": "boolean"
+					},
+					"isProd": {
+						"type": "boolean",
+						"enum": [
+							false
+						],
+						"nullable": false
+					},
+					"isCrawler": {
+						"type": "boolean",
+						"enum": [
+							true
+						],
+						"nullable": false
+					},
+					"hasMore": {
+						"type": "boolean"
+					},
+					"moderatingTenantIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
 					}
-				]
+				},
+				"required": [
+					"status",
+					"comments"
+				],
+				"type": "object"
 			},
 			"PublicComment": {
 				"allOf": [
@@ -5481,78 +5772,84 @@
 						"type": "string"
 					},
 					"websiteUrl": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"email": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"signUpDate": {
 						"type": "integer",
 						"format": "int64"
 					},
 					"createdFromUrlId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"loginCount": {
 						"type": "integer",
 						"format": "int32"
 					},
 					"avatarSrc": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"optedInNotifications": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"optedInSubscriptionNotifications": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"displayLabel": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"displayName": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"isAccountOwner": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isAdminAdmin": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isCommentModeratorAdmin": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isProfileActivityPrivate": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isProfileCommentsPrivate": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"isProfileDMDisabled": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"hasBlockedUsers": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"groupIds": {
 						"items": {
 							"type": "string"
 						},
-						"type": "array"
+						"type": "array",
+						"nullable": true
 					}
 				},
 				"required": [
 					"id",
-					"username",
-					"websiteUrl",
-					"email",
-					"signUpDate",
-					"createdFromUrlId",
-					"loginCount",
-					"avatarSrc",
-					"optedInNotifications",
-					"optedInSubscriptionNotifications",
-					"displayLabel",
-					"displayName"
+					"username"
 				],
 				"type": "object"
 			},
@@ -5850,7 +6147,8 @@
 						"format": "date-time"
 					},
 					"title": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"url": {
 						"type": "string"
@@ -5866,7 +6164,6 @@
 					"rootCommentCount",
 					"commentCount",
 					"createdAt",
-					"title",
 					"urlId",
 					"id"
 				],
@@ -6561,30 +6858,9 @@
 				],
 				"type": "object"
 			},
-			"DigestEmailFrequency": {
-				"enum": [
-					-1,
-					0,
-					1,
-					2
-				],
-				"type": "integer"
-			},
-			"ImportedAgentApprovalNotificationFrequency": {
-				"enum": [
-					-1,
-					0,
-					1,
-					2
-				],
-				"type": "integer"
-			},
-			"AgentApprovalNotificationFrequency": {
-				"$ref": "#/components/schemas/ImportedAgentApprovalNotificationFrequency"
-			},
-			"User": {
+			"APIUser": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
@@ -6595,7 +6871,8 @@
 						"type": "string"
 					},
 					"displayName": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"websiteUrl": {
 						"type": "string",
@@ -6605,18 +6882,10 @@
 						"type": "string",
 						"nullable": true
 					},
-					"pendingEmail": {
-						"type": "string"
-					},
-					"backupEmail": {
-						"type": "string"
-					},
-					"pendingBackupEmail": {
-						"type": "string"
-					},
 					"signUpDate": {
 						"type": "integer",
-						"format": "int64"
+						"format": "int64",
+						"nullable": true
 					},
 					"createdFromUrlId": {
 						"type": "string",
@@ -6626,179 +6895,31 @@
 						"type": "string",
 						"nullable": true
 					},
-					"createdFromIpHashed": {
-						"type": "string"
-					},
-					"verified": {
-						"type": "boolean"
-					},
-					"loginId": {
-						"type": "string"
-					},
-					"loginIdDate": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"loginCount": {
-						"type": "integer",
-						"format": "int32"
-					},
-					"optedInNotifications": {
-						"type": "boolean"
-					},
-					"optedInTenantNotifications": {
-						"type": "boolean"
-					},
-					"hideAccountCode": {
-						"type": "boolean"
-					},
 					"avatarSrc": {
 						"type": "string",
 						"nullable": true
 					},
-					"isFastCommentsHelpRequestAdmin": {
-						"type": "boolean"
-					},
-					"isHelpRequestAdmin": {
-						"type": "boolean"
-					},
-					"isAccountOwner": {
-						"type": "boolean"
-					},
-					"isAdminAdmin": {
-						"type": "boolean"
-					},
-					"isBillingAdmin": {
-						"type": "boolean"
-					},
-					"isAnalyticsAdmin": {
-						"type": "boolean"
-					},
-					"isCustomizationAdmin": {
-						"type": "boolean"
-					},
-					"isManageDataAdmin": {
-						"type": "boolean"
-					},
-					"isCommentModeratorAdmin": {
-						"type": "boolean"
-					},
-					"isAPIAdmin": {
-						"type": "boolean"
-					},
-					"isSiteAdmin": {
-						"type": "boolean"
-					},
-					"moderatorIds": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array"
-					},
-					"isImpersonator": {
-						"type": "boolean"
-					},
-					"isCouponManager": {
-						"type": "boolean"
-					},
 					"locale": {
-						"type": "string"
-					},
-					"digestEmailFrequency": {
-						"$ref": "#/components/schemas/DigestEmailFrequency"
-					},
-					"notificationFrequency": {
-						"type": "number",
-						"format": "double"
-					},
-					"adminNotificationFrequency": {
-						"type": "number",
-						"format": "double"
-					},
-					"agentApprovalNotificationFrequency": {
-						"$ref": "#/components/schemas/AgentApprovalNotificationFrequency"
-					},
-					"lastTenantNotificationSentDate": {
 						"type": "string",
-						"format": "date-time"
-					},
-					"lastReplyNotificationSentDate": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"ignoredAddToMySiteMessages": {
-						"type": "boolean"
-					},
-					"lastLoginDate": {
-						"type": "string",
-						"format": "date-time"
+						"nullable": true
 					},
 					"displayLabel": {
-						"type": "string"
-					},
-					"isProfileActivityPrivate": {
-						"type": "boolean"
-					},
-					"isProfileCommentsPrivate": {
-						"type": "boolean"
-					},
-					"isProfileDMDisabled": {
-						"type": "boolean"
-					},
-					"profileCommentApprovalMode": {
-						"type": "number",
-						"format": "double"
+						"type": "string",
+						"nullable": true
 					},
 					"karma": {
-						"type": "number",
-						"format": "double"
-					},
-					"passwordHash": {
-						"type": "string"
-					},
-					"averageTicketAckTimeMS": {
 						"type": "number",
 						"format": "double",
 						"nullable": true
 					},
 					"hasBlockedUsers": {
-						"type": "boolean"
-					},
-					"bio": {
-						"type": "string"
-					},
-					"headerBackgroundSrc": {
-						"type": "string"
-					},
-					"countryCode": {
-						"type": "string"
-					},
-					"countryFlag": {
-						"type": "string"
-					},
-					"socialLinks": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array"
-					},
-					"hasTwoFactor": {
-						"type": "boolean"
-					},
-					"isEmailSuppressed": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
-					"username",
-					"email",
-					"signUpDate",
-					"createdFromTenantId",
-					"createdFromIpHashed",
-					"verified",
-					"loginId",
-					"loginIdDate"
+					"id",
+					"username"
 				],
 				"type": "object"
 			},
@@ -6808,12 +6929,97 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"user": {
-						"$ref": "#/components/schemas/User"
+						"$ref": "#/components/schemas/APIUser"
 					}
 				},
 				"required": [
 					"status",
 					"user"
+				],
+				"type": "object"
+			},
+			"APIUserBadge": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"badgeId": {
+						"type": "string"
+					},
+					"fromTenantId": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"receivedAt": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"type": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"threshold": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string",
+						"nullable": true
+					},
+					"displaySrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"backgroundColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"borderColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"textColor": {
+						"type": "string",
+						"nullable": true
+					},
+					"cssClass": {
+						"type": "string",
+						"nullable": true
+					},
+					"veteranUserThresholdMillis": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"displayedOnComments": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"order": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					}
+				},
+				"required": [
+					"id",
+					"userId",
+					"badgeId",
+					"fromTenantId",
+					"type"
 				],
 				"type": "object"
 			},
@@ -6823,7 +7029,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"userBadge": {
-						"$ref": "#/components/schemas/UserBadge"
+						"$ref": "#/components/schemas/APIUserBadge"
 					}
 				},
 				"required": [
@@ -6839,7 +7045,7 @@
 					},
 					"userBadges": {
 						"items": {
-							"$ref": "#/components/schemas/UserBadge"
+							"$ref": "#/components/schemas/APIUserBadge"
 						},
 						"type": "array"
 					}
@@ -6856,7 +7062,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"userBadge": {
-						"$ref": "#/components/schemas/UserBadge"
+						"$ref": "#/components/schemas/APIUserBadge"
 					},
 					"notes": {
 						"items": {
@@ -6908,9 +7114,9 @@
 				},
 				"type": "object"
 			},
-			"UserBadgeProgress": {
+			"APIUserBadgeProgress": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
@@ -6920,35 +7126,37 @@
 						"type": "string"
 					},
 					"firstCommentId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"firstCommentDate": {
-						"type": "string",
-						"format": "date-time"
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
 					},
 					"autoTrustFactor": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"manualTrustFactor": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"progress": {
-						"$ref": "#/components/schemas/Record_string.number_"
-					},
-					"tosAcceptedAt": {
-						"type": "string",
-						"format": "date-time"
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Record_string.number_"
+							}
+						],
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"tenantId",
-					"userId",
-					"firstCommentId",
-					"firstCommentDate",
-					"progress"
+					"userId"
 				],
 				"type": "object"
 			},
@@ -6958,7 +7166,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"userBadgeProgress": {
-						"$ref": "#/components/schemas/UserBadgeProgress"
+						"$ref": "#/components/schemas/APIUserBadgeProgress"
 					}
 				},
 				"required": [
@@ -6974,7 +7182,7 @@
 					},
 					"userBadgeProgresses": {
 						"items": {
-							"$ref": "#/components/schemas/UserBadgeProgress"
+							"$ref": "#/components/schemas/APIUserBadgeProgress"
 						},
 						"type": "array"
 					}
@@ -7686,13 +7894,160 @@
 				},
 				"type": "object"
 			},
+			"DigestEmailFrequency": {
+				"enum": [
+					-1,
+					0,
+					1,
+					2
+				],
+				"type": "integer"
+			},
+			"APITenantUser": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"tenantId": {
+						"type": "string",
+						"nullable": true
+					},
+					"username": {
+						"type": "string"
+					},
+					"displayName": {
+						"type": "string",
+						"nullable": true
+					},
+					"websiteUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"email": {
+						"type": "string",
+						"nullable": true
+					},
+					"signUpDate": {
+						"type": "integer",
+						"format": "int64",
+						"nullable": true
+					},
+					"createdFromUrlId": {
+						"type": "string",
+						"nullable": true
+					},
+					"createdFromTenantId": {
+						"type": "string",
+						"nullable": true
+					},
+					"avatarSrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"locale": {
+						"type": "string",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string",
+						"nullable": true
+					},
+					"karma": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"verified": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"loginCount": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"optedInNotifications": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"optedInTenantNotifications": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"hideAccountCode": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isHelpRequestAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isAccountOwner": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isAdminAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isBillingAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isAnalyticsAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isCustomizationAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isManageDataAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isCommentModeratorAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isAPIAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"moderatorIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"digestEmailFrequency": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/DigestEmailFrequency"
+							}
+						],
+						"nullable": true
+					},
+					"lastLoginDate": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					}
+				},
+				"required": [
+					"id",
+					"username"
+				],
+				"type": "object"
+			},
 			"GetTenantUserResponse": {
 				"properties": {
 					"status": {
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"tenantUser": {
-						"$ref": "#/components/schemas/User"
+						"$ref": "#/components/schemas/APITenantUser"
 					}
 				},
 				"required": [
@@ -7708,7 +8063,7 @@
 					},
 					"tenantUsers": {
 						"items": {
-							"$ref": "#/components/schemas/User"
+							"$ref": "#/components/schemas/APITenantUser"
 						},
 						"type": "array"
 					}
@@ -7725,7 +8080,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"tenantUser": {
-						"$ref": "#/components/schemas/User"
+						"$ref": "#/components/schemas/APITenantUser"
 					}
 				},
 				"required": [
@@ -8005,9 +8360,9 @@
 				},
 				"type": "object"
 			},
-			"TenantPackage": {
+			"APITenantPackage": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"name": {
@@ -8016,279 +8371,164 @@
 					"tenantId": {
 						"type": "string"
 					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"templateId": {
-						"type": "string"
-					},
 					"monthlyCostUSD": {
 						"type": "number",
 						"format": "double",
-						"nullable": true,
-						"description": "Always the USD list price, also on regionally priced tenants (commissions and plan comparisons read it)."
+						"nullable": true
 					},
 					"yearlyCostUSD": {
 						"type": "number",
 						"format": "double",
 						"nullable": true
 					},
-					"pricingCurrency": {
-						"type": "string",
-						"description": "Regional prices the tenant is charged, when pricingCurrency is set; the Stripe plan ids below are then in that currency."
-					},
-					"monthlyCostLocal": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"yearlyCostLocal": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"monthlyStripePlanId": {
-						"type": "string",
-						"nullable": true
-					},
-					"yearlyStripePlanId": {
-						"type": "string",
-						"nullable": true
-					},
 					"maxMonthlyPageLoads": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxMonthlyAPICredits": {
 						"type": "number",
-						"format": "double"
-					},
-					"maxMonthlySmallWidgetsCredits": {
-						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxMonthlyComments": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxConcurrentUsers": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxTenantUsers": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxSSOUsers": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxModerators": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"maxDomains": {
 						"type": "number",
-						"format": "double"
-					},
-					"maxWhiteLabeledTenants": {
-						"type": "number",
-						"format": "double"
-					},
-					"maxMonthlyEventLogRequests": {
-						"type": "number",
-						"format": "double"
-					},
-					"maxCustomCollectionSize": {
-						"type": "number",
-						"format": "double"
-					},
-					"hasWhiteLabeling": {
-						"type": "boolean"
+						"format": "double",
+						"nullable": true
 					},
 					"hasDebranding": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
-					"hasLLMSpamDetection": {
-						"type": "boolean"
+					"hasWhiteLabeling": {
+						"type": "boolean",
+						"nullable": true
 					},
 					"forWhoText": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"featureTaglines": {
 						"items": {
 							"type": "string"
 						},
-						"type": "array"
-					},
-					"hasAuditing": {
-						"type": "boolean"
+						"type": "array",
+						"nullable": true
 					},
 					"hasFlexPricing": {
-						"type": "boolean"
-					},
-					"enableSAML": {
-						"type": "boolean"
-					},
-					"enableCanvasLTI": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"flexPageLoadCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexPageLoadUnit": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexCommentCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexCommentUnit": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexSSOUserCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexSSOUserUnit": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexAPICreditCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexAPICreditUnit": {
 						"type": "number",
-						"format": "double"
-					},
-					"flexSmallWidgetsCreditCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexSmallWidgetsCreditUnit": {
-						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexModeratorCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexModeratorUnit": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexAdminCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexAdminUnit": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexDomainCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexDomainUnit": {
 						"type": "number",
-						"format": "double"
-					},
-					"flexChatGPTCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexChatGPTUnit": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexLLMCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexLLMUnit": {
-						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"flexMinimumCostCents": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
-					"flexManagedTenantCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexSSOAdminCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexSSOAdminUnit": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexSSOModeratorCostCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexSSOModeratorUnit": {
-						"type": "number",
-						"format": "double"
-					},
-					"flexFreeModerators": {
-						"type": "number",
-						"format": "double"
-					},
-					"isSSOBillingMonthlyActiveUsers": {
-						"type": "boolean"
-					},
-					"hasAIAgents": {
-						"type": "boolean"
-					},
-					"maxAIAgents": {
-						"type": "number",
-						"format": "double"
-					},
-					"aiAgentDailyBudgetCents": {
-						"type": "number",
-						"format": "double"
-					},
-					"aiAgentMonthlyBudgetCents": {
-						"type": "number",
-						"format": "double"
+					"createdAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"name",
-					"tenantId",
-					"createdAt",
-					"monthlyCostUSD",
-					"yearlyCostUSD",
-					"monthlyStripePlanId",
-					"yearlyStripePlanId",
-					"maxMonthlyPageLoads",
-					"maxMonthlyAPICredits",
-					"maxMonthlySmallWidgetsCredits",
-					"maxMonthlyComments",
-					"maxConcurrentUsers",
-					"maxTenantUsers",
-					"maxSSOUsers",
-					"maxModerators",
-					"maxDomains",
-					"maxWhiteLabeledTenants",
-					"maxMonthlyEventLogRequests",
-					"maxCustomCollectionSize",
-					"hasWhiteLabeling",
-					"hasDebranding",
-					"hasLLMSpamDetection",
-					"forWhoText",
-					"featureTaglines",
-					"hasAuditing",
-					"hasFlexPricing"
+					"tenantId"
 				],
 				"type": "object"
 			},
@@ -8298,7 +8538,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"tenantPackage": {
-						"$ref": "#/components/schemas/TenantPackage"
+						"$ref": "#/components/schemas/APITenantPackage"
 					}
 				},
 				"required": [
@@ -8314,7 +8554,7 @@
 					},
 					"tenantPackages": {
 						"items": {
-							"$ref": "#/components/schemas/TenantPackage"
+							"$ref": "#/components/schemas/APITenantPackage"
 						},
 						"type": "array"
 					}
@@ -8331,7 +8571,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"tenantPackage": {
-						"$ref": "#/components/schemas/TenantPackage"
+						"$ref": "#/components/schemas/APITenantPackage"
 					}
 				},
 				"required": [
@@ -8903,24 +9143,10 @@
 				},
 				"required": [
 					"id",
-					"tenantId",
 					"yearNumber",
 					"monthNumber",
 					"dayNumber",
-					"commentFetchCount",
-					"commentCreateCount",
-					"conversationCreateCount",
-					"voteCount",
-					"accountCreatedCount",
-					"userMentionSearch",
-					"hashTagSearch",
-					"gifSearchTrending",
-					"gifSearch",
-					"apiCreditsUsed",
-					"createdAt",
-					"billed",
-					"ignored",
-					"apiErrorCount"
+					"createdAt"
 				],
 				"type": "object"
 			},
@@ -8960,30 +9186,35 @@
 				],
 				"type": "object"
 			},
-			"QuestionResult": {
+			"APIQuestionResult": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
 						"type": "string"
 					},
 					"urlId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"anonUserId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"userId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"value": {
 						"type": "integer",
 						"format": "int32",
+						"nullable": true,
 						"description": "The answer. For multi-choice questions this is the number of selected options and the options are in values."
 					},
 					"values": {
@@ -8992,6 +9223,7 @@
 							"format": "double"
 						},
 						"type": "array",
+						"nullable": true,
 						"description": "Selected option indexes, multi-choice questions only."
 					},
 					"commentId": {
@@ -9007,21 +9239,12 @@
 						},
 						"type": "array",
 						"nullable": true
-					},
-					"ipHash": {
-						"type": "string"
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"tenantId",
-					"urlId",
-					"anonUserId",
-					"userId",
-					"createdAt",
-					"value",
-					"questionId",
-					"ipHash"
+					"questionId"
 				],
 				"type": "object"
 			},
@@ -9031,7 +9254,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"questionResult": {
-						"$ref": "#/components/schemas/QuestionResult"
+						"$ref": "#/components/schemas/APIQuestionResult"
 					}
 				},
 				"required": [
@@ -9047,7 +9270,7 @@
 					},
 					"questionResults": {
 						"items": {
-							"$ref": "#/components/schemas/QuestionResult"
+							"$ref": "#/components/schemas/APIQuestionResult"
 						},
 						"type": "array"
 					}
@@ -9064,7 +9287,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"questionResult": {
-						"$ref": "#/components/schemas/QuestionResult"
+						"$ref": "#/components/schemas/APIQuestionResult"
 					}
 				},
 				"required": [
@@ -9311,408 +9534,16 @@
 				],
 				"type": "object"
 			},
-			"CommentTranslation": {
+			"APIQuestionResultComment": {
 				"properties": {
-					"comment": {
+					"id": {
 						"type": "string"
-					},
-					"commentHTML": {
-						"type": "string"
-					},
-					"sourceLanguage": {
-						"type": "string"
-					},
-					"model": {
-						"type": "string"
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					}
-				},
-				"required": [
-					"comment",
-					"commentHTML",
-					"sourceLanguage",
-					"model",
-					"createdAt"
-				],
-				"type": "object"
-			},
-			"Record_string.CommentTranslation_": {
-				"properties": {},
-				"additionalProperties": {
-					"$ref": "#/components/schemas/CommentTranslation"
-				},
-				"type": "object",
-				"description": "Construct a type with a set of properties K of type T"
-			},
-			"CommentLogType": {
-				"enum": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6,
-					7,
-					8,
-					9,
-					10,
-					11,
-					12,
-					13,
-					14,
-					15,
-					16,
-					17,
-					18,
-					19,
-					20,
-					21,
-					22,
-					23,
-					24,
-					25,
-					26,
-					27,
-					28,
-					29,
-					30,
-					31,
-					32,
-					33,
-					34,
-					35,
-					36,
-					37,
-					38,
-					39,
-					40,
-					41,
-					42,
-					43,
-					44,
-					45,
-					46,
-					47,
-					48,
-					49,
-					50,
-					51,
-					52,
-					53,
-					54,
-					55,
-					56,
-					57,
-					58,
-					59,
-					60,
-					61,
-					62,
-					63,
-					64,
-					65
-				],
-				"type": "integer"
-			},
-			"RepeatCommentHandlingAction": {
-				"enum": [
-					0,
-					1,
-					2
-				],
-				"type": "integer"
-			},
-			"RepeatCommentCheckIgnoredReason": {
-				"enum": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6
-				],
-				"type": "integer"
-			},
-			"NotificationSkipReason": {
-				"enum": [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6,
-					7,
-					8,
-					9,
-					10,
-					11,
-					12,
-					13,
-					14,
-					15
-				],
-				"type": "integer"
-			},
-			"CommentLogData": {
-				"properties": {
-					"clearContent": {
-						"type": "boolean"
-					},
-					"isDeletedUser": {
-						"type": "boolean"
-					},
-					"phrase": {
-						"type": "string"
-					},
-					"badWord": {
-						"type": "string"
-					},
-					"word": {
-						"type": "string"
-					},
-					"locale": {
-						"type": "string"
-					},
-					"tenantBadgeId": {
-						"type": "string"
-					},
-					"badgeId": {
-						"type": "string"
-					},
-					"wasLoggedIn": {
-						"type": "boolean"
-					},
-					"foundUser": {
-						"type": "boolean"
-					},
-					"verified": {
-						"type": "boolean"
-					},
-					"engine": {
-						"type": "string"
-					},
-					"engineResponse": {
-						"type": "string"
-					},
-					"engineTokens": {
-						"type": "number",
-						"format": "double"
-					},
-					"trustFactor": {
-						"type": "number",
-						"format": "double"
-					},
-					"source": {
-						"type": "string"
-					},
-					"rule": {
-						"$ref": "#/components/schemas/SpamRule"
-					},
-					"userId": {
-						"type": "string"
-					},
-					"subscribers": {
-						"type": "number",
-						"format": "double"
-					},
-					"notificationCount": {
-						"type": "number",
-						"format": "double"
-					},
-					"votesBefore": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"votesUpBefore": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"votesDownBefore": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"votesAfter": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"votesUpAfter": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"votesDownAfter": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"repeatAction": {
-						"$ref": "#/components/schemas/RepeatCommentHandlingAction"
-					},
-					"reason": {
-						"$ref": "#/components/schemas/RepeatCommentCheckIgnoredReason"
-					},
-					"skipReason": {
-						"type": "string"
-					},
-					"otherData": {},
-					"spamBefore": {
-						"type": "boolean"
-					},
-					"spamAfter": {
-						"type": "boolean"
-					},
-					"permanentFlag": {
-						"type": "string",
-						"enum": [
-							"permanent"
-						],
-						"nullable": false
-					},
-					"approvedBefore": {
-						"type": "boolean"
-					},
-					"approvedAfter": {
-						"type": "boolean"
-					},
-					"reviewedBefore": {
-						"type": "boolean"
-					},
-					"reviewedAfter": {
-						"type": "boolean"
-					},
-					"textBefore": {
-						"type": "string"
-					},
-					"textAfter": {
-						"type": "string"
-					},
-					"expireBefore": {
-						"type": "string",
-						"format": "date-time",
-						"nullable": true
-					},
-					"expireAfter": {
-						"type": "string",
-						"format": "date-time",
-						"nullable": true
-					},
-					"flagCountBefore": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"trustFactorBefore": {
-						"type": "number",
-						"format": "double"
-					},
-					"trustFactorAfter": {
-						"type": "number",
-						"format": "double"
-					},
-					"referencedCommentId": {
-						"type": "string"
-					},
-					"invalidLocale": {
-						"type": "string"
-					},
-					"detectedLocale": {
-						"type": "string"
-					},
-					"detectedLanguage": {
-						"type": "string"
-					},
-					"recipientUserId": {
-						"type": "string"
-					},
-					"notifySkipReason": {
-						"$ref": "#/components/schemas/NotificationSkipReason"
-					},
-					"emailQueued": {
-						"type": "boolean"
-					}
-				},
-				"type": "object"
-			},
-			"CommentLogEntry": {
-				"properties": {
-					"d": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"t": {
-						"$ref": "#/components/schemas/CommentLogType"
-					},
-					"da": {
-						"$ref": "#/components/schemas/CommentLogData"
-					}
-				},
-				"required": [
-					"d",
-					"t"
-				],
-				"type": "object"
-			},
-			"FComment": {
-				"properties": {
-					"_id": {
-						"type": "string"
-					},
-					"tenantId": {
-						"type": "string"
-					},
-					"urlId": {
-						"type": "string"
-					},
-					"urlIdRaw": {
-						"type": "string"
-					},
-					"url": {
-						"type": "string"
-					},
-					"pageTitle": {
-						"type": "string",
-						"nullable": true
-					},
-					"userId": {
-						"allOf": [
-							{
-								"$ref": "#/components/schemas/UserId"
-							}
-						],
-						"nullable": true
-					},
-					"anonUserId": {
-						"type": "string",
-						"nullable": true
-					},
-					"commenterEmail": {
-						"type": "string",
-						"nullable": true
 					},
 					"commenterName": {
-						"type": "string"
-					},
-					"commenterLink": {
 						"type": "string",
 						"nullable": true
 					},
-					"comment": {
-						"type": "string"
-					},
-					"commentHTML": {
-						"type": "string"
-					},
-					"parentId": {
+					"userId": {
 						"type": "string",
 						"nullable": true
 					},
@@ -9721,319 +9552,57 @@
 						"format": "date-time",
 						"nullable": true
 					},
-					"localDateString": {
+					"commentHTML": {
 						"type": "string",
 						"nullable": true
-					},
-					"localDateHours": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"votes": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"votesUp": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"votesDown": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"expireAt": {
-						"type": "string",
-						"format": "date-time",
-						"nullable": true
-					},
-					"verified": {
-						"type": "boolean"
-					},
-					"verifiedDate": {
-						"type": "string",
-						"format": "date-time",
-						"nullable": true
-					},
-					"verificationId": {
-						"type": "string",
-						"nullable": true
-					},
-					"notificationSentForParent": {
-						"type": "boolean"
-					},
-					"notificationSentForParentTenant": {
-						"type": "boolean"
-					},
-					"reviewed": {
-						"type": "boolean"
-					},
-					"imported": {
-						"type": "boolean"
-					},
-					"externalId": {
-						"type": "string"
-					},
-					"externalParentId": {
-						"type": "string",
-						"nullable": true
-					},
-					"avatarSrc": {
-						"type": "string",
-						"nullable": true
-					},
-					"isSpam": {
-						"type": "boolean"
-					},
-					"permNotSpam": {
-						"type": "boolean"
-					},
-					"aiDeterminedSpam": {
-						"type": "boolean"
-					},
-					"hasImages": {
-						"type": "boolean"
-					},
-					"pageNumber": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"pageNumberOF": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"pageNumberNF": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"hasLinks": {
-						"type": "boolean"
-					},
-					"hasCode": {
-						"type": "boolean"
-					},
-					"approved": {
-						"type": "boolean"
-					},
-					"locale": {
-						"type": "string",
-						"nullable": true
-					},
-					"detectedLanguage": {
-						"type": "string",
-						"nullable": true
-					},
-					"translations": {
-						"allOf": [
-							{
-								"$ref": "#/components/schemas/Record_string.CommentTranslation_"
-							}
-						],
-						"nullable": true
-					},
-					"isDeleted": {
-						"type": "boolean"
-					},
-					"isDeletedUser": {
-						"type": "boolean"
-					},
-					"isBannedUser": {
-						"type": "boolean"
-					},
-					"isByAdmin": {
-						"type": "boolean"
-					},
-					"isByModerator": {
-						"type": "boolean"
-					},
-					"isPinned": {
-						"type": "boolean",
-						"nullable": true
-					},
-					"isLocked": {
-						"type": "boolean",
-						"nullable": true
-					},
-					"flagCount": {
-						"type": "integer",
-						"format": "int32",
-						"nullable": true
-					},
-					"rating": {
-						"type": "number",
-						"format": "double",
-						"nullable": true
-					},
-					"displayLabel": {
-						"type": "string",
-						"nullable": true
-					},
-					"fromProductId": {
-						"type": "integer",
-						"format": "int32"
-					},
-					"meta": {
-						"properties": {
-							"wpId": {
-								"type": "string"
-							},
-							"wpUserId": {
-								"type": "string"
-							},
-							"wpPostId": {
-								"type": "string"
-							}
-						},
-						"additionalProperties": {},
-						"type": "object",
-						"nullable": true
-					},
-					"ipHash": {
-						"type": "string"
-					},
-					"mentions": {
-						"items": {
-							"$ref": "#/components/schemas/CommentUserMentionInfo"
-						},
-						"type": "array"
-					},
-					"hashTags": {
-						"items": {
-							"$ref": "#/components/schemas/CommentUserHashTagInfo"
-						},
-						"type": "array"
-					},
-					"badges": {
-						"items": {
-							"$ref": "#/components/schemas/CommentUserBadgeInfo"
-						},
-						"type": "array",
-						"nullable": true
-					},
-					"domain": {
-						"allOf": [
-							{
-								"$ref": "#/components/schemas/FDomain"
-							}
-						],
-						"nullable": true
-					},
-					"veteranBadgeProcessed": {
-						"type": "string"
-					},
-					"moderationGroupIds": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array",
-						"nullable": true
-					},
-					"didProcessBadges": {
-						"type": "boolean"
-					},
-					"fromOfflineRestore": {
-						"type": "boolean"
-					},
-					"autoplayJobId": {
-						"type": "string"
-					},
-					"autoplayDelayMS": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"feedbackIds": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array"
-					},
-					"poll": {
-						"allOf": [
-							{
-								"$ref": "#/components/schemas/CommentPoll"
-							}
-						],
-						"nullable": true
-					},
-					"logs": {
-						"items": {
-							"$ref": "#/components/schemas/CommentLogEntry"
-						},
-						"type": "array",
-						"nullable": true
-					},
-					"groupIds": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array",
-						"nullable": true
-					},
-					"viewCount": {
-						"type": "integer",
-						"format": "int64",
-						"nullable": true
-					},
-					"requiresVerification": {
-						"type": "boolean"
-					},
-					"editKey": {
-						"type": "string"
-					},
-					"tosAcceptedAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"botId": {
-						"type": "string"
 					}
 				},
 				"required": [
-					"_id",
-					"tenantId",
-					"urlId",
-					"url",
-					"commenterName",
-					"comment",
-					"commentHTML",
-					"date",
-					"verified",
-					"approved",
-					"locale"
+					"id"
 				],
 				"type": "object"
 			},
-			"FindCommentsByRangeItem": {
+			"APIQuestionResultValue": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"value": {
+						"type": "integer",
+						"format": "int32"
+					}
+				},
+				"required": [
+					"id",
+					"value"
+				],
+				"type": "object"
+			},
+			"APIQuestionResultWithComment": {
 				"properties": {
 					"comment": {
 						"allOf": [
 							{
-								"$ref": "#/components/schemas/FComment"
+								"$ref": "#/components/schemas/APIQuestionResultComment"
 							}
 						],
-						"nullable": true
+						"nullable": true,
+						"description": "Null when the comment was deleted."
 					},
 					"result": {
-						"$ref": "#/components/schemas/QuestionResult"
+						"$ref": "#/components/schemas/APIQuestionResultValue"
 					}
 				},
 				"required": [
-					"comment",
 					"result"
 				],
 				"type": "object"
 			},
-			"FindCommentsByRangeResponse": {
+			"APIQuestionResultsWithComments": {
 				"properties": {
 					"results": {
 						"items": {
-							"$ref": "#/components/schemas/FindCommentsByRangeItem"
+							"$ref": "#/components/schemas/APIQuestionResultWithComment"
 						},
 						"type": "array"
 					},
@@ -10054,13 +9623,26 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"data": {
-						"$ref": "#/components/schemas/FindCommentsByRangeResponse"
+						"$ref": "#/components/schemas/APIQuestionResultsWithComments"
 					}
 				},
 				"required": [
 					"status",
 					"data"
 				],
+				"type": "object"
+			},
+			"APIQuestionConfigOption": {
+				"properties": {
+					"name": {
+						"type": "string",
+						"nullable": true
+					},
+					"imageSrc": {
+						"type": "string",
+						"nullable": true
+					}
+				},
 				"type": "object"
 			},
 			"QuestionConditionOperator": {
@@ -10113,9 +9695,9 @@
 				],
 				"type": "object"
 			},
-			"QuestionConfig": {
+			"APIQuestionConfig": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
@@ -10127,122 +9709,114 @@
 					"question": {
 						"type": "string"
 					},
-					"summaryLabel": {
-						"type": "string"
-					},
 					"helpText": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"createdBy": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"usedCount": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"lastUsed": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"type": {
 						"type": "string",
-						"description": "One of nps, slider, star, thumbs, choice, multi, emoji, scale. Answers: nps 0-10, slider min-max, star 1-numStars,\nthumbs 1 (up) or 0 (down), choice = option index, multi = option indexes (values), emoji/scale = option index + 1."
+						"description": "One of nps, slider, star, thumbs, choice, multi, emoji, scale. Answers: nps 0-10, slider min-max, star 1-numStars, thumbs 1 (up) or 0 (down), choice = option index, multi = option indexes (values), emoji/scale = option index + 1."
 					},
 					"numStars": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"min": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"max": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"defaultValue": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"labelNegative": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"labelPositive": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"customOptions": {
 						"items": {
-							"properties": {
-								"imageSrc": {
-									"type": "string"
-								},
-								"name": {
-									"type": "string"
-								}
-							},
-							"required": [
-								"imageSrc",
-								"name"
-							],
-							"type": "object"
+							"$ref": "#/components/schemas/APIQuestionConfigOption"
 						},
 						"type": "array",
+						"nullable": true,
 						"description": "Option labels for choice, multi, emoji and scale questions."
 					},
 					"subQuestionIds": {
 						"items": {
 							"type": "string"
 						},
-						"type": "array"
+						"type": "array",
+						"nullable": true
 					},
 					"alwaysShowSubQuestions": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"subQuestionConditions": {
 						"items": {
 							"$ref": "#/components/schemas/SubQuestionCondition"
 						},
 						"type": "array",
+						"nullable": true,
 						"description": "Sub-questions listed here only show when this question's answer matches. Others always show."
 					},
 					"commentBoxCondition": {
-						"$ref": "#/components/schemas/QuestionCondition",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/QuestionCondition"
+							}
+						],
+						"nullable": true,
 						"description": "When set, the comment box only shows when this question's answer matches."
 					},
 					"commentBoxPrompt": {
 						"type": "string",
+						"nullable": true,
 						"description": "Placeholder for the comment box when commentBoxCondition reveals it."
 					},
 					"reportingOrder": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"tenantId",
 					"name",
 					"question",
-					"helpText",
-					"createdAt",
-					"createdBy",
-					"usedCount",
-					"lastUsed",
-					"type",
-					"numStars",
-					"min",
-					"max",
-					"defaultValue",
-					"labelNegative",
-					"labelPositive",
-					"customOptions",
-					"subQuestionIds",
-					"alwaysShowSubQuestions",
-					"reportingOrder"
+					"type"
 				],
 				"type": "object"
 			},
@@ -10252,7 +9826,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"questionConfig": {
-						"$ref": "#/components/schemas/QuestionConfig"
+						"$ref": "#/components/schemas/APIQuestionConfig"
 					}
 				},
 				"required": [
@@ -10268,7 +9842,7 @@
 					},
 					"questionConfigs": {
 						"items": {
-							"$ref": "#/components/schemas/QuestionConfig"
+							"$ref": "#/components/schemas/APIQuestionConfig"
 						},
 						"type": "array"
 					}
@@ -10285,7 +9859,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"questionConfig": {
-						"$ref": "#/components/schemas/QuestionConfig"
+						"$ref": "#/components/schemas/APIQuestionConfig"
 					}
 				},
 				"required": [
@@ -10720,16 +10294,248 @@
 				],
 				"type": "object"
 			},
-			"PendingCommentToSyncOutbound": {
+			"Record_string.unknown_": {
+				"properties": {},
+				"additionalProperties": {},
+				"type": "object",
+				"description": "Construct a type with a set of properties K of type T"
+			},
+			"APIPendingWebhookEventComment": {
+				"description": "The stored comment, which still uses _id. Internal fields may be present too.",
 				"properties": {
 					"_id": {
+						"type": "string",
+						"nullable": true
+					},
+					"tenantId": {
+						"type": "string",
+						"nullable": true
+					},
+					"urlId": {
+						"type": "string",
+						"nullable": true
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"pageTitle": {
+						"type": "string",
+						"nullable": true
+					},
+					"userId": {
+						"type": "string",
+						"nullable": true
+					},
+					"anonUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"commenterEmail": {
+						"type": "string",
+						"nullable": true
+					},
+					"commenterName": {
+						"type": "string",
+						"nullable": true
+					},
+					"commenterLink": {
+						"type": "string",
+						"nullable": true
+					},
+					"comment": {
+						"type": "string",
+						"nullable": true
+					},
+					"commentHTML": {
+						"type": "string",
+						"nullable": true
+					},
+					"parentId": {
+						"type": "string",
+						"nullable": true
+					},
+					"date": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"expireAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"votes": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"votesUp": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"votesDown": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"flagCount": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					},
+					"rating": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"verified": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"reviewed": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"approved": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"imported": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isSpam": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isDeleted": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isDeletedUser": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isByAdmin": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isByModerator": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isPinned": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"isLocked": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"hasImages": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"hasLinks": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"hasCode": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"locale": {
+						"type": "string",
+						"nullable": true
+					},
+					"externalId": {
+						"type": "string",
+						"nullable": true
+					},
+					"externalParentId": {
+						"type": "string",
+						"nullable": true
+					},
+					"avatarSrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"displayLabel": {
+						"type": "string",
+						"nullable": true
+					},
+					"domain": {
+						"type": "string",
+						"nullable": true
+					},
+					"mentions": {
+						"items": {
+							"$ref": "#/components/schemas/CommentUserMentionInfo"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"hashTags": {
+						"items": {
+							"$ref": "#/components/schemas/CommentUserHashTagInfo"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"badges": {
+						"items": {
+							"$ref": "#/components/schemas/CommentUserBadgeInfo"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"moderationGroupIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"feedbackIds": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"poll": {
+						"type": "object",
+						"nullable": true
+					},
+					"meta": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Record_string.unknown_"
+							}
+						],
+						"nullable": true
+					}
+				},
+				"type": "object"
+			},
+			"APIPendingWebhookEvent": {
+				"properties": {
+					"id": {
 						"type": "string"
 					},
 					"commentId": {
 						"type": "string"
 					},
 					"comment": {
-						"$ref": "#/components/schemas/FComment"
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/APIPendingWebhookEventComment"
+							}
+						],
+						"nullable": true,
+						"description": "The comment as it was when the event was created."
 					},
 					"externalId": {
 						"type": "string",
@@ -10737,7 +10543,8 @@
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"tenantId": {
 						"type": "string"
@@ -10748,7 +10555,8 @@
 					},
 					"nextAttemptAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"eventType": {
 						"type": "number",
@@ -10759,27 +10567,25 @@
 						"format": "double"
 					},
 					"domain": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"lastError": {
-						"type": "object"
+						"type": "object",
+						"nullable": true
 					},
 					"webhookId": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"commentId",
-					"externalId",
-					"createdAt",
 					"tenantId",
 					"attemptCount",
-					"nextAttemptAt",
 					"eventType",
-					"type",
-					"domain",
-					"lastError"
+					"type"
 				],
 				"type": "object"
 			},
@@ -10790,7 +10596,7 @@
 					},
 					"pendingWebhookEvents": {
 						"items": {
-							"$ref": "#/components/schemas/PendingCommentToSyncOutbound"
+							"$ref": "#/components/schemas/APIPendingWebhookEvent"
 						},
 						"type": "array"
 					}
@@ -10817,6 +10623,86 @@
 				],
 				"type": "object"
 			},
+			"APIUserNotification": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"tenantId": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string",
+						"nullable": true
+					},
+					"anonUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"urlId": {
+						"type": "string",
+						"nullable": true
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"pageTitle": {
+						"type": "string",
+						"nullable": true
+					},
+					"relatedObjectType": {
+						"$ref": "#/components/schemas/NotificationObjectType"
+					},
+					"relatedObjectId": {
+						"type": "string"
+					},
+					"viewed": {
+						"type": "boolean"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"type": {
+						"$ref": "#/components/schemas/NotificationType"
+					},
+					"fromCommentId": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromVoteId": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserName": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserAvatarSrc": {
+						"type": "string",
+						"nullable": true
+					},
+					"optedOut": {
+						"type": "boolean",
+						"nullable": true
+					}
+				},
+				"required": [
+					"id",
+					"tenantId",
+					"relatedObjectType",
+					"relatedObjectId",
+					"viewed",
+					"createdAt",
+					"type"
+				],
+				"type": "object"
+			},
 			"GetNotificationsResponse": {
 				"properties": {
 					"status": {
@@ -10824,7 +10710,7 @@
 					},
 					"notifications": {
 						"items": {
-							"$ref": "#/components/schemas/UserNotification"
+							"$ref": "#/components/schemas/APIUserNotification"
 						},
 						"type": "array"
 					}
@@ -10863,9 +10749,9 @@
 				"type": "object",
 				"additionalProperties": {}
 			},
-			"UserNotificationCount": {
+			"APIUserNotificationCount": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"count": {
@@ -10874,18 +10760,18 @@
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"expireAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
-					"count",
-					"createdAt",
-					"expireAt"
+					"id",
+					"count"
 				],
 				"type": "object"
 			},
@@ -10895,7 +10781,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"data": {
-						"$ref": "#/components/schemas/UserNotificationCount"
+						"$ref": "#/components/schemas/APIUserNotificationCount"
 					}
 				},
 				"required": [
@@ -10904,9 +10790,9 @@
 				],
 				"type": "object"
 			},
-			"Moderator": {
+			"APIModerator": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
@@ -10921,7 +10807,8 @@
 						"nullable": true
 					},
 					"acceptedInvite": {
-						"type": "boolean"
+						"type": "boolean",
+						"nullable": true
 					},
 					"email": {
 						"type": "string",
@@ -10929,47 +10816,38 @@
 					},
 					"markReviewedCount": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"deletedCount": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"markedSpamCount": {
 						"type": "number",
-						"format": "double"
-					},
-					"markedNotSpamCount": {
-						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"approvedCount": {
 						"type": "number",
-						"format": "double"
-					},
-					"unApprovedCount": {
-						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"editedCount": {
 						"type": "number",
-						"format": "double"
+						"format": "double",
+						"nullable": true
 					},
 					"bannedCount": {
 						"type": "number",
-						"format": "double"
-					},
-					"unFlaggedCount": {
-						"type": "number",
-						"format": "double"
-					},
-					"verificationId": {
-						"type": "string",
+						"format": "double",
 						"nullable": true
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"moderationGroupIds": {
 						"items": {
@@ -10977,30 +10855,11 @@
 						},
 						"type": "array",
 						"nullable": true
-					},
-					"isEmailSuppressed": {
-						"type": "boolean"
 					}
 				},
 				"required": [
-					"_id",
-					"tenantId",
-					"name",
-					"userId",
-					"acceptedInvite",
-					"email",
-					"markReviewedCount",
-					"deletedCount",
-					"markedSpamCount",
-					"markedNotSpamCount",
-					"approvedCount",
-					"unApprovedCount",
-					"editedCount",
-					"bannedCount",
-					"unFlaggedCount",
-					"verificationId",
-					"createdAt",
-					"moderationGroupIds"
+					"id",
+					"tenantId"
 				],
 				"type": "object"
 			},
@@ -11010,7 +10869,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"moderator": {
-						"$ref": "#/components/schemas/Moderator"
+						"$ref": "#/components/schemas/APIModerator"
 					}
 				},
 				"required": [
@@ -11026,7 +10885,7 @@
 					},
 					"moderators": {
 						"items": {
-							"$ref": "#/components/schemas/Moderator"
+							"$ref": "#/components/schemas/APIModerator"
 						},
 						"type": "array"
 					}
@@ -11043,7 +10902,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"moderator": {
-						"$ref": "#/components/schemas/Moderator"
+						"$ref": "#/components/schemas/APIModerator"
 					}
 				},
 				"required": [
@@ -11153,29 +11012,23 @@
 				],
 				"type": "object"
 			},
-			"TenantHashTag": {
+			"APIHashTag": {
 				"properties": {
-					"_id": {
-						"type": "string"
+					"tag": {
+						"type": "string",
+						"description": "Includes the #."
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
-					},
-					"tenantId": {
-						"type": "string"
-					},
-					"tag": {
-						"type": "string"
-					},
-					"url": {
-						"type": "string"
+						"format": "date-time",
+						"nullable": true
 					}
 				},
 				"required": [
-					"_id",
-					"createdAt",
-					"tenantId",
 					"tag"
 				],
 				"type": "object"
@@ -11187,7 +11040,7 @@
 					},
 					"hashTags": {
 						"items": {
-							"$ref": "#/components/schemas/TenantHashTag"
+							"$ref": "#/components/schemas/APIHashTag"
 						},
 						"type": "array"
 					}
@@ -11204,7 +11057,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"hashTag": {
-						"$ref": "#/components/schemas/TenantHashTag"
+						"$ref": "#/components/schemas/APIHashTag"
 					}
 				},
 				"required": [
@@ -11289,7 +11142,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"hashTag": {
-						"$ref": "#/components/schemas/TenantHashTag"
+						"$ref": "#/components/schemas/APIHashTag"
 					}
 				},
 				"required": [
@@ -11312,6 +11165,97 @@
 				},
 				"type": "object"
 			},
+			"APIFeedPost": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"tenantId": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserId": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserDisplayName": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromUserAvatar": {
+						"type": "string",
+						"nullable": true
+					},
+					"fromIpHash": {
+						"type": "string",
+						"nullable": true
+					},
+					"tags": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"weight": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"meta": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Record_string.string_"
+							}
+						],
+						"nullable": true
+					},
+					"contentHTML": {
+						"type": "string",
+						"nullable": true
+					},
+					"media": {
+						"items": {
+							"$ref": "#/components/schemas/FeedPostMediaItem"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"links": {
+						"items": {
+							"$ref": "#/components/schemas/FeedPostLink"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time",
+						"nullable": true
+					},
+					"reacts": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Int32Map"
+							}
+						],
+						"nullable": true
+					},
+					"commentCount": {
+						"type": "integer",
+						"format": "int32",
+						"nullable": true
+					}
+				},
+				"required": [
+					"id",
+					"tenantId"
+				],
+				"type": "object"
+			},
 			"GetFeedPostsResponse": {
 				"properties": {
 					"status": {
@@ -11319,7 +11263,7 @@
 					},
 					"feedPosts": {
 						"items": {
-							"$ref": "#/components/schemas/FeedPost"
+							"$ref": "#/components/schemas/APIFeedPost"
 						},
 						"type": "array"
 					}
@@ -11344,20 +11288,6 @@
 					"feedPost"
 				],
 				"type": "object"
-			},
-			"Record_string.unknown_": {
-				"properties": {},
-				"additionalProperties": {},
-				"type": "object",
-				"description": "Construct a type with a set of properties K of type T"
-			},
-			"Record_string.Record_string.string__": {
-				"properties": {},
-				"additionalProperties": {
-					"$ref": "#/components/schemas/Record_string.string_"
-				},
-				"type": "object",
-				"description": "Construct a type with a set of properties K of type T"
 			},
 			"EmailTemplateDefinition": {
 				"properties": {
@@ -11456,9 +11386,9 @@
 				],
 				"type": "object"
 			},
-			"CustomEmailTemplate": {
+			"APICustomEmailTemplate": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"tenantId": {
@@ -11468,11 +11398,13 @@
 						"type": "string"
 					},
 					"displayName": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"createdAt": {
 						"type": "string",
-						"format": "date-time"
+						"format": "date-time",
+						"nullable": true
 					},
 					"updatedAt": {
 						"type": "string",
@@ -11488,24 +11420,28 @@
 						"nullable": true
 					},
 					"ejs": {
-						"type": "string"
+						"type": "string",
+						"nullable": true
 					},
 					"translationOverridesByLocale": {
-						"$ref": "#/components/schemas/Record_string.Record_string.string__"
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Record_string.Record_string.string__"
+							}
+						],
+						"nullable": true
 					},
-					"testData": {}
+					"testData": {},
+					"verifiedRedirectUrl": {
+						"type": "string",
+						"nullable": true,
+						"description": "commenter-verify-post only: where the verify link sends the commenter instead of our success page."
+					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"tenantId",
-					"emailTemplateId",
-					"displayName",
-					"createdAt",
-					"updatedAt",
-					"updatedByUserId",
-					"ejs",
-					"translationOverridesByLocale",
-					"testData"
+					"emailTemplateId"
 				],
 				"type": "object"
 			},
@@ -11515,7 +11451,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"emailTemplate": {
-						"$ref": "#/components/schemas/CustomEmailTemplate"
+						"$ref": "#/components/schemas/APICustomEmailTemplate"
 					}
 				},
 				"required": [
@@ -11531,7 +11467,7 @@
 					},
 					"emailTemplates": {
 						"items": {
-							"$ref": "#/components/schemas/CustomEmailTemplate"
+							"$ref": "#/components/schemas/APICustomEmailTemplate"
 						},
 						"type": "array"
 					}
@@ -11548,7 +11484,7 @@
 						"$ref": "#/components/schemas/APIStatus"
 					},
 					"emailTemplate": {
-						"$ref": "#/components/schemas/CustomEmailTemplate"
+						"$ref": "#/components/schemas/APICustomEmailTemplate"
 					}
 				},
 				"required": [
@@ -12611,7 +12547,7 @@
 			},
 			"APIAuditLog": {
 				"properties": {
-					"_id": {
+					"id": {
 						"type": "string"
 					},
 					"userId": {
@@ -12683,7 +12619,7 @@
 					}
 				},
 				"required": [
-					"_id",
+					"id",
 					"resourceName",
 					"crudType"
 				],

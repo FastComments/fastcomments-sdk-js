@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { QuestionConfig } from './QuestionConfig';
+import type { APIQuestionConfig } from './APIQuestionConfig';
 import {
-    QuestionConfigFromJSON,
-    QuestionConfigFromJSONTyped,
-    QuestionConfigToJSON,
-    QuestionConfigToJSONTyped,
-} from './QuestionConfig';
+    APIQuestionConfigFromJSON,
+    APIQuestionConfigFromJSONTyped,
+    APIQuestionConfigToJSON,
+    APIQuestionConfigToJSONTyped,
+} from './APIQuestionConfig';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface CreateQuestionConfigResponse {
     status: APIStatus;
     /**
      * 
-     * @type {QuestionConfig}
+     * @type {APIQuestionConfig}
      * @memberof CreateQuestionConfigResponse
      */
-    questionConfig: QuestionConfig;
+    questionConfig: APIQuestionConfig;
 }
 
 
@@ -70,7 +70,7 @@ export function CreateQuestionConfigResponseFromJSONTyped(json: any, ignoreDiscr
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'questionConfig': QuestionConfigFromJSON(json['questionConfig']),
+        'questionConfig': APIQuestionConfigFromJSON(json['questionConfig']),
     };
 }
 
@@ -86,7 +86,7 @@ export function CreateQuestionConfigResponseToJSONTyped(value?: CreateQuestionCo
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'questionConfig': QuestionConfigToJSON(value['questionConfig']),
+        'questionConfig': APIQuestionConfigToJSON(value['questionConfig']),
     };
 }
 

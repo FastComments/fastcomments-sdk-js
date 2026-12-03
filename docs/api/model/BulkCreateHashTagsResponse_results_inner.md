@@ -4,7 +4,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **status** | [**APIStatus**](APIStatus.md) |  | [default to null] |
-| **hashTag** | [**TenantHashTag**](TenantHashTag.md) |  | [default to null] |
+| **hashTag** | [**APIHashTag**](APIHashTag.md) |  | [default to null] |
 | **reason** | **String** |  | [default to null] |
 | **code** | **String** |  | [default to null] |
 | **secondaryCode** | **String** |  | [optional] [default to null] |

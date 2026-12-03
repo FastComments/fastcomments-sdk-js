@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { User } from './User';
+import type { APIUser } from './APIUser';
 import {
-    UserFromJSON,
-    UserFromJSONTyped,
-    UserToJSON,
-    UserToJSONTyped,
-} from './User';
+    APIUserFromJSON,
+    APIUserFromJSONTyped,
+    APIUserToJSON,
+    APIUserToJSONTyped,
+} from './APIUser';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetUserResponse {
     status: APIStatus;
     /**
      * 
-     * @type {User}
+     * @type {APIUser}
      * @memberof GetUserResponse
      */
-    user: User;
+    user: APIUser;
 }
 
 
@@ -70,7 +70,7 @@ export function GetUserResponseFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'user': UserFromJSON(json['user']),
+        'user': APIUserFromJSON(json['user']),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetUserResponseToJSONTyped(value?: GetUserResponse | null, ignor
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'user': UserToJSON(value['user']),
+        'user': APIUserToJSON(value['user']),
     };
 }
 

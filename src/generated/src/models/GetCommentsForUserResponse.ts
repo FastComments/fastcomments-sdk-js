@@ -13,12 +13,118 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CustomConfigParameters } from './CustomConfigParameters';
+import {
+    CustomConfigParametersFromJSON,
+    CustomConfigParametersFromJSONTyped,
+    CustomConfigParametersToJSON,
+    CustomConfigParametersToJSONTyped,
+} from './CustomConfigParameters';
+import type { PublicCommentWithPage } from './PublicCommentWithPage';
+import {
+    PublicCommentWithPageFromJSON,
+    PublicCommentWithPageFromJSONTyped,
+    PublicCommentWithPageToJSON,
+    PublicCommentWithPageToJSONTyped,
+} from './PublicCommentWithPage';
+import type { UserSessionInfo } from './UserSessionInfo';
+import {
+    UserSessionInfoFromJSON,
+    UserSessionInfoFromJSONTyped,
+    UserSessionInfoToJSON,
+    UserSessionInfoToJSONTyped,
+} from './UserSessionInfo';
+
 /**
  * 
  * @export
  * @interface GetCommentsForUserResponse
  */
 export interface GetCommentsForUserResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof GetCommentsForUserResponse
+     */
+    status: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GetCommentsForUserResponse
+     */
+    code?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof GetCommentsForUserResponse
+     */
+    reason?: string;
+    /**
+     * 
+     * @type {Array<PublicCommentWithPage>}
+     * @memberof GetCommentsForUserResponse
+     */
+    comments: Array<PublicCommentWithPage>;
+    /**
+     * 
+     * @type {UserSessionInfo}
+     * @memberof GetCommentsForUserResponse
+     */
+    user?: UserSessionInfo | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof GetCommentsForUserResponse
+     */
+    includesPastPages?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof GetCommentsForUserResponse
+     */
+    isDemo?: boolean;
+    /**
+     * 
+     * @type {CustomConfigParameters}
+     * @memberof GetCommentsForUserResponse
+     */
+    customConfig?: CustomConfigParameters;
+    /**
+     * 
+     * @type {number}
+     * @memberof GetCommentsForUserResponse
+     */
+    commentCount?: number;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof GetCommentsForUserResponse
+     */
+    isWhiteLabeled?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof GetCommentsForUserResponse
+     */
+    isSiteAdmin?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof GetCommentsForUserResponse
+     */
+    isProd?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof GetCommentsForUserResponse
+     */
+    isCrawler?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof GetCommentsForUserResponse
+     */
+    hasMore?: boolean;
     /**
      * 
      * @type {Array<string>}
@@ -31,6 +137,8 @@ export interface GetCommentsForUserResponse {
  * Check if a given object implements the GetCommentsForUserResponse interface.
  */
 export function instanceOfGetCommentsForUserResponse(value: object): value is GetCommentsForUserResponse {
+    if (!('status' in value) || value['status'] === undefined) return false;
+    if (!('comments' in value) || value['comments'] === undefined) return false;
     return true;
 }
 
@@ -44,6 +152,20 @@ export function GetCommentsForUserResponseFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
+        'status': json['status'],
+        'code': json['code'] == null ? undefined : json['code'],
+        'reason': json['reason'] == null ? undefined : json['reason'],
+        'comments': ((json['comments'] as Array<any>).map(PublicCommentWithPageFromJSON)),
+        'user': json['user'] == null ? undefined : UserSessionInfoFromJSON(json['user']),
+        'includesPastPages': json['includesPastPages'] == null ? undefined : json['includesPastPages'],
+        'isDemo': json['isDemo'] == null ? undefined : json['isDemo'],
+        'customConfig': json['customConfig'] == null ? undefined : CustomConfigParametersFromJSON(json['customConfig']),
+        'commentCount': json['commentCount'] == null ? undefined : json['commentCount'],
+        'isWhiteLabeled': json['isWhiteLabeled'] == null ? undefined : json['isWhiteLabeled'],
+        'isSiteAdmin': json['isSiteAdmin'] == null ? undefined : json['isSiteAdmin'],
+        'isProd': json['isProd'] == null ? undefined : json['isProd'],
+        'isCrawler': json['isCrawler'] == null ? undefined : json['isCrawler'],
+        'hasMore': json['hasMore'] == null ? undefined : json['hasMore'],
         'moderatingTenantIds': json['moderatingTenantIds'] == null ? undefined : json['moderatingTenantIds'],
     };
 }
@@ -59,6 +181,20 @@ export function GetCommentsForUserResponseToJSONTyped(value?: GetCommentsForUser
 
     return {
         
+        'status': value['status'],
+        'code': value['code'],
+        'reason': value['reason'],
+        'comments': ((value['comments'] as Array<any>).map(PublicCommentWithPageToJSON)),
+        'user': UserSessionInfoToJSON(value['user']),
+        'includesPastPages': value['includesPastPages'],
+        'isDemo': value['isDemo'],
+        'customConfig': CustomConfigParametersToJSON(value['customConfig']),
+        'commentCount': value['commentCount'],
+        'isWhiteLabeled': value['isWhiteLabeled'],
+        'isSiteAdmin': value['isSiteAdmin'],
+        'isProd': value['isProd'],
+        'isCrawler': value['isCrawler'],
+        'hasMore': value['hasMore'],
         'moderatingTenantIds': value['moderatingTenantIds'],
     };
 }

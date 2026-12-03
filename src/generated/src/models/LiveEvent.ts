@@ -20,13 +20,6 @@ import {
     LiveEventTypeToJSON,
     LiveEventTypeToJSONTyped,
 } from './LiveEventType';
-import type { PickCommentPollOptionsOrTotalVotesOrClosesAt } from './PickCommentPollOptionsOrTotalVotesOrClosesAt';
-import {
-    PickCommentPollOptionsOrTotalVotesOrClosesAtFromJSON,
-    PickCommentPollOptionsOrTotalVotesOrClosesAtFromJSONTyped,
-    PickCommentPollOptionsOrTotalVotesOrClosesAtToJSON,
-    PickCommentPollOptionsOrTotalVotesOrClosesAtToJSONTyped,
-} from './PickCommentPollOptionsOrTotalVotesOrClosesAt';
 import type { FeedPost } from './FeedPost';
 import {
     FeedPostFromJSON,
@@ -62,6 +55,13 @@ import {
     PubSubCommentToJSON,
     PubSubCommentToJSONTyped,
 } from './PubSubComment';
+import type { CommentPollUpdate } from './CommentPollUpdate';
+import {
+    CommentPollUpdateFromJSON,
+    CommentPollUpdateFromJSONTyped,
+    CommentPollUpdateToJSON,
+    CommentPollUpdateToJSONTyped,
+} from './CommentPollUpdate';
 import type { CommentUserBadgeInfo } from './CommentUserBadgeInfo';
 import {
     CommentUserBadgeInfoFromJSON,
@@ -144,10 +144,10 @@ export interface LiveEvent {
     commentId?: string;
     /**
      * 
-     * @type {PickCommentPollOptionsOrTotalVotesOrClosesAt}
+     * @type {CommentPollUpdate}
      * @memberof LiveEvent
      */
-    poll?: PickCommentPollOptionsOrTotalVotesOrClosesAt;
+    poll?: CommentPollUpdate;
     /**
      * 
      * @type {LiveEventExtraInfo}
@@ -223,7 +223,7 @@ export function LiveEventFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'comment': json['comment'] == null ? undefined : PubSubCommentFromJSON(json['comment']),
         'feedPost': json['feedPost'] == null ? undefined : FeedPostFromJSON(json['feedPost']),
         'commentId': json['commentId'] == null ? undefined : json['commentId'],
-        'poll': json['poll'] == null ? undefined : PickCommentPollOptionsOrTotalVotesOrClosesAtFromJSON(json['poll']),
+        'poll': json['poll'] == null ? undefined : CommentPollUpdateFromJSON(json['poll']),
         'extraInfo': json['extraInfo'] == null ? undefined : LiveEventExtraInfoFromJSON(json['extraInfo']),
         'config': json['config'] == null ? undefined : json['config'],
         'isClosed': json['isClosed'] == null ? undefined : json['isClosed'],
@@ -256,7 +256,7 @@ export function LiveEventToJSONTyped(value?: LiveEvent | null, ignoreDiscriminat
         'comment': PubSubCommentToJSON(value['comment']),
         'feedPost': FeedPostToJSON(value['feedPost']),
         'commentId': value['commentId'],
-        'poll': PickCommentPollOptionsOrTotalVotesOrClosesAtToJSON(value['poll']),
+        'poll': CommentPollUpdateToJSON(value['poll']),
         'extraInfo': LiveEventExtraInfoToJSON(value['extraInfo']),
         'config': value['config'],
         'isClosed': value['isClosed'],

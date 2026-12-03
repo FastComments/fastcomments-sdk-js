@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { APIUserNotificationCount } from './APIUserNotificationCount';
+import {
+    APIUserNotificationCountFromJSON,
+    APIUserNotificationCountFromJSONTyped,
+    APIUserNotificationCountToJSON,
+    APIUserNotificationCountToJSONTyped,
+} from './APIUserNotificationCount';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -20,13 +27,6 @@ import {
     APIStatusToJSON,
     APIStatusToJSONTyped,
 } from './APIStatus';
-import type { UserNotificationCount } from './UserNotificationCount';
-import {
-    UserNotificationCountFromJSON,
-    UserNotificationCountFromJSONTyped,
-    UserNotificationCountToJSON,
-    UserNotificationCountToJSONTyped,
-} from './UserNotificationCount';
 
 /**
  * 
@@ -42,10 +42,10 @@ export interface GetCachedNotificationCountResponse {
     status: APIStatus;
     /**
      * 
-     * @type {UserNotificationCount}
+     * @type {APIUserNotificationCount}
      * @memberof GetCachedNotificationCountResponse
      */
-    data: UserNotificationCount;
+    data: APIUserNotificationCount;
 }
 
 
@@ -70,7 +70,7 @@ export function GetCachedNotificationCountResponseFromJSONTyped(json: any, ignor
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'data': UserNotificationCountFromJSON(json['data']),
+        'data': APIUserNotificationCountFromJSON(json['data']),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetCachedNotificationCountResponseToJSONTyped(value?: GetCachedN
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'data': UserNotificationCountToJSON(value['data']),
+        'data': APIUserNotificationCountToJSON(value['data']),
     };
 }
 

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { TenantPackage } from './TenantPackage';
+import type { APITenantPackage } from './APITenantPackage';
 import {
-    TenantPackageFromJSON,
-    TenantPackageFromJSONTyped,
-    TenantPackageToJSON,
-    TenantPackageToJSONTyped,
-} from './TenantPackage';
+    APITenantPackageFromJSON,
+    APITenantPackageFromJSONTyped,
+    APITenantPackageToJSON,
+    APITenantPackageToJSONTyped,
+} from './APITenantPackage';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetTenantPackageResponse {
     status: APIStatus;
     /**
      * 
-     * @type {TenantPackage}
+     * @type {APITenantPackage}
      * @memberof GetTenantPackageResponse
      */
-    tenantPackage: TenantPackage;
+    tenantPackage: APITenantPackage;
 }
 
 
@@ -70,7 +70,7 @@ export function GetTenantPackageResponseFromJSONTyped(json: any, ignoreDiscrimin
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'tenantPackage': TenantPackageFromJSON(json['tenantPackage']),
+        'tenantPackage': APITenantPackageFromJSON(json['tenantPackage']),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetTenantPackageResponseToJSONTyped(value?: GetTenantPackageResp
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'tenantPackage': TenantPackageToJSON(value['tenantPackage']),
+        'tenantPackage': APITenantPackageToJSON(value['tenantPackage']),
     };
 }
 

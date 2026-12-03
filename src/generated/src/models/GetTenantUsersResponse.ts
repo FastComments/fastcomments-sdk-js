@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { User } from './User';
+import type { APITenantUser } from './APITenantUser';
 import {
-    UserFromJSON,
-    UserFromJSONTyped,
-    UserToJSON,
-    UserToJSONTyped,
-} from './User';
+    APITenantUserFromJSON,
+    APITenantUserFromJSONTyped,
+    APITenantUserToJSON,
+    APITenantUserToJSONTyped,
+} from './APITenantUser';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetTenantUsersResponse {
     status: APIStatus;
     /**
      * 
-     * @type {Array<User>}
+     * @type {Array<APITenantUser>}
      * @memberof GetTenantUsersResponse
      */
-    tenantUsers: Array<User>;
+    tenantUsers: Array<APITenantUser>;
 }
 
 
@@ -70,7 +70,7 @@ export function GetTenantUsersResponseFromJSONTyped(json: any, ignoreDiscriminat
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'tenantUsers': ((json['tenantUsers'] as Array<any>).map(UserFromJSON)),
+        'tenantUsers': ((json['tenantUsers'] as Array<any>).map(APITenantUserFromJSON)),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetTenantUsersResponseToJSONTyped(value?: GetTenantUsersResponse
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'tenantUsers': ((value['tenantUsers'] as Array<any>).map(UserToJSON)),
+        'tenantUsers': ((value['tenantUsers'] as Array<any>).map(APITenantUserToJSON)),
     };
 }
 

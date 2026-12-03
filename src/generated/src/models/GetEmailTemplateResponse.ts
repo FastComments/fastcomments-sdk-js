@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CustomEmailTemplate } from './CustomEmailTemplate';
+import type { APICustomEmailTemplate } from './APICustomEmailTemplate';
 import {
-    CustomEmailTemplateFromJSON,
-    CustomEmailTemplateFromJSONTyped,
-    CustomEmailTemplateToJSON,
-    CustomEmailTemplateToJSONTyped,
-} from './CustomEmailTemplate';
+    APICustomEmailTemplateFromJSON,
+    APICustomEmailTemplateFromJSONTyped,
+    APICustomEmailTemplateToJSON,
+    APICustomEmailTemplateToJSONTyped,
+} from './APICustomEmailTemplate';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetEmailTemplateResponse {
     status: APIStatus;
     /**
      * 
-     * @type {CustomEmailTemplate}
+     * @type {APICustomEmailTemplate}
      * @memberof GetEmailTemplateResponse
      */
-    emailTemplate: CustomEmailTemplate;
+    emailTemplate: APICustomEmailTemplate;
 }
 
 
@@ -70,7 +70,7 @@ export function GetEmailTemplateResponseFromJSONTyped(json: any, ignoreDiscrimin
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'emailTemplate': CustomEmailTemplateFromJSON(json['emailTemplate']),
+        'emailTemplate': APICustomEmailTemplateFromJSON(json['emailTemplate']),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetEmailTemplateResponseToJSONTyped(value?: GetEmailTemplateResp
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'emailTemplate': CustomEmailTemplateToJSON(value['emailTemplate']),
+        'emailTemplate': APICustomEmailTemplateToJSON(value['emailTemplate']),
     };
 }
 

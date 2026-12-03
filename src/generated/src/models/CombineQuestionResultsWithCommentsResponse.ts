@@ -20,13 +20,13 @@ import {
     APIStatusToJSON,
     APIStatusToJSONTyped,
 } from './APIStatus';
-import type { FindCommentsByRangeResponse } from './FindCommentsByRangeResponse';
+import type { APIQuestionResultsWithComments } from './APIQuestionResultsWithComments';
 import {
-    FindCommentsByRangeResponseFromJSON,
-    FindCommentsByRangeResponseFromJSONTyped,
-    FindCommentsByRangeResponseToJSON,
-    FindCommentsByRangeResponseToJSONTyped,
-} from './FindCommentsByRangeResponse';
+    APIQuestionResultsWithCommentsFromJSON,
+    APIQuestionResultsWithCommentsFromJSONTyped,
+    APIQuestionResultsWithCommentsToJSON,
+    APIQuestionResultsWithCommentsToJSONTyped,
+} from './APIQuestionResultsWithComments';
 
 /**
  * 
@@ -42,10 +42,10 @@ export interface CombineQuestionResultsWithCommentsResponse {
     status: APIStatus;
     /**
      * 
-     * @type {FindCommentsByRangeResponse}
+     * @type {APIQuestionResultsWithComments}
      * @memberof CombineQuestionResultsWithCommentsResponse
      */
-    data: FindCommentsByRangeResponse;
+    data: APIQuestionResultsWithComments;
 }
 
 
@@ -70,7 +70,7 @@ export function CombineQuestionResultsWithCommentsResponseFromJSONTyped(json: an
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'data': FindCommentsByRangeResponseFromJSON(json['data']),
+        'data': APIQuestionResultsWithCommentsFromJSON(json['data']),
     };
 }
 
@@ -86,7 +86,7 @@ export function CombineQuestionResultsWithCommentsResponseToJSONTyped(value?: Co
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'data': FindCommentsByRangeResponseToJSON(value['data']),
+        'data': APIQuestionResultsWithCommentsToJSON(value['data']),
     };
 }
 

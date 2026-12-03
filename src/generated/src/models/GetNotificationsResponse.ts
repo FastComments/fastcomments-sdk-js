@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { UserNotification } from './UserNotification';
+import type { APIUserNotification } from './APIUserNotification';
 import {
-    UserNotificationFromJSON,
-    UserNotificationFromJSONTyped,
-    UserNotificationToJSON,
-    UserNotificationToJSONTyped,
-} from './UserNotification';
+    APIUserNotificationFromJSON,
+    APIUserNotificationFromJSONTyped,
+    APIUserNotificationToJSON,
+    APIUserNotificationToJSONTyped,
+} from './APIUserNotification';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetNotificationsResponse {
     status: APIStatus;
     /**
      * 
-     * @type {Array<UserNotification>}
+     * @type {Array<APIUserNotification>}
      * @memberof GetNotificationsResponse
      */
-    notifications: Array<UserNotification>;
+    notifications: Array<APIUserNotification>;
 }
 
 
@@ -70,7 +70,7 @@ export function GetNotificationsResponseFromJSONTyped(json: any, ignoreDiscrimin
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'notifications': ((json['notifications'] as Array<any>).map(UserNotificationFromJSON)),
+        'notifications': ((json['notifications'] as Array<any>).map(APIUserNotificationFromJSON)),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetNotificationsResponseToJSONTyped(value?: GetNotificationsResp
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'notifications': ((value['notifications'] as Array<any>).map(UserNotificationToJSON)),
+        'notifications': ((value['notifications'] as Array<any>).map(APIUserNotificationToJSON)),
     };
 }
 

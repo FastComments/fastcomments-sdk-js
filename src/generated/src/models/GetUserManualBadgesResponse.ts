@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { UserBadge } from './UserBadge';
+import type { ModerationUserBadge } from './ModerationUserBadge';
 import {
-    UserBadgeFromJSON,
-    UserBadgeFromJSONTyped,
-    UserBadgeToJSON,
-    UserBadgeToJSONTyped,
-} from './UserBadge';
+    ModerationUserBadgeFromJSON,
+    ModerationUserBadgeFromJSONTyped,
+    ModerationUserBadgeToJSON,
+    ModerationUserBadgeToJSONTyped,
+} from './ModerationUserBadge';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -36,10 +36,10 @@ import {
 export interface GetUserManualBadgesResponse {
     /**
      * 
-     * @type {Array<UserBadge>}
+     * @type {Array<ModerationUserBadge>}
      * @memberof GetUserManualBadgesResponse
      */
-    badges: Array<UserBadge>;
+    badges: Array<ModerationUserBadge>;
     /**
      * 
      * @type {APIStatus}
@@ -69,7 +69,7 @@ export function GetUserManualBadgesResponseFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
-        'badges': ((json['badges'] as Array<any>).map(UserBadgeFromJSON)),
+        'badges': ((json['badges'] as Array<any>).map(ModerationUserBadgeFromJSON)),
         'status': APIStatusFromJSON(json['status']),
     };
 }
@@ -85,7 +85,7 @@ export function GetUserManualBadgesResponseToJSONTyped(value?: GetUserManualBadg
 
     return {
         
-        'badges': ((value['badges'] as Array<any>).map(UserBadgeToJSON)),
+        'badges': ((value['badges'] as Array<any>).map(ModerationUserBadgeToJSON)),
         'status': APIStatusToJSON(value['status']),
     };
 }

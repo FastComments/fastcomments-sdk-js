@@ -159,7 +159,7 @@ export function APIAuditLogFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
-        'id': json['_id'],
+        'id': json['id'],
         'userId': json['userId'] == null ? undefined : json['userId'],
         'username': json['username'] == null ? undefined : json['username'],
         'resourceName': json['resourceName'],
@@ -189,7 +189,7 @@ export function APIAuditLogToJSONTyped(value?: APIAuditLog | null, ignoreDiscrim
 
     return {
         
-        '_id': value['id'],
+        'id': value['id'],
         'userId': value['userId'],
         'username': value['username'],
         'resourceName': value['resourceName'],

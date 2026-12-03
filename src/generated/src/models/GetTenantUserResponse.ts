@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { User } from './User';
+import type { APITenantUser } from './APITenantUser';
 import {
-    UserFromJSON,
-    UserFromJSONTyped,
-    UserToJSON,
-    UserToJSONTyped,
-} from './User';
+    APITenantUserFromJSON,
+    APITenantUserFromJSONTyped,
+    APITenantUserToJSON,
+    APITenantUserToJSONTyped,
+} from './APITenantUser';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetTenantUserResponse {
     status: APIStatus;
     /**
      * 
-     * @type {User}
+     * @type {APITenantUser}
      * @memberof GetTenantUserResponse
      */
-    tenantUser: User;
+    tenantUser: APITenantUser;
 }
 
 
@@ -70,7 +70,7 @@ export function GetTenantUserResponseFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'tenantUser': UserFromJSON(json['tenantUser']),
+        'tenantUser': APITenantUserFromJSON(json['tenantUser']),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetTenantUserResponseToJSONTyped(value?: GetTenantUserResponse |
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'tenantUser': UserToJSON(value['tenantUser']),
+        'tenantUser': APITenantUserToJSON(value['tenantUser']),
     };
 }
 

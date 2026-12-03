@@ -30,7 +30,7 @@ export interface APITenantDailyUsage {
      * @type {string}
      * @memberof APITenantDailyUsage
      */
-    tenantId: string;
+    tenantId?: string;
     /**
      * 
      * @type {number}
@@ -54,61 +54,61 @@ export interface APITenantDailyUsage {
      * @type {number}
      * @memberof APITenantDailyUsage
      */
-    commentFetchCount: number;
+    commentFetchCount?: number;
     /**
      * 
      * @type {number}
      * @memberof APITenantDailyUsage
      */
-    commentCreateCount: number;
+    commentCreateCount?: number;
     /**
      * 
      * @type {number}
      * @memberof APITenantDailyUsage
      */
-    conversationCreateCount: number;
+    conversationCreateCount?: number;
     /**
      * 
      * @type {number}
      * @memberof APITenantDailyUsage
      */
-    voteCount: number;
+    voteCount?: number;
     /**
      * 
      * @type {number}
      * @memberof APITenantDailyUsage
      */
-    accountCreatedCount: number;
+    accountCreatedCount?: number;
     /**
      * 
      * @type {number}
      * @memberof APITenantDailyUsage
      */
-    userMentionSearch: number;
+    userMentionSearch?: number;
     /**
      * 
      * @type {number}
      * @memberof APITenantDailyUsage
      */
-    hashTagSearch: number;
+    hashTagSearch?: number;
     /**
      * 
      * @type {number}
      * @memberof APITenantDailyUsage
      */
-    gifSearchTrending: number;
+    gifSearchTrending?: number;
     /**
      * 
      * @type {number}
      * @memberof APITenantDailyUsage
      */
-    gifSearch: number;
+    gifSearch?: number;
     /**
      * 
      * @type {number}
      * @memberof APITenantDailyUsage
      */
-    apiCreditsUsed: number;
+    apiCreditsUsed?: number;
     /**
      * 
      * @type {Date}
@@ -120,19 +120,19 @@ export interface APITenantDailyUsage {
      * @type {boolean}
      * @memberof APITenantDailyUsage
      */
-    billed: boolean;
+    billed?: boolean;
     /**
      * 
      * @type {boolean}
      * @memberof APITenantDailyUsage
      */
-    ignored: boolean;
+    ignored?: boolean;
     /**
      * 
      * @type {number}
      * @memberof APITenantDailyUsage
      */
-    apiErrorCount: number;
+    apiErrorCount?: number;
 }
 
 /**
@@ -140,24 +140,10 @@ export interface APITenantDailyUsage {
  */
 export function instanceOfAPITenantDailyUsage(value: object): value is APITenantDailyUsage {
     if (!('id' in value) || value['id'] === undefined) return false;
-    if (!('tenantId' in value) || value['tenantId'] === undefined) return false;
     if (!('yearNumber' in value) || value['yearNumber'] === undefined) return false;
     if (!('monthNumber' in value) || value['monthNumber'] === undefined) return false;
     if (!('dayNumber' in value) || value['dayNumber'] === undefined) return false;
-    if (!('commentFetchCount' in value) || value['commentFetchCount'] === undefined) return false;
-    if (!('commentCreateCount' in value) || value['commentCreateCount'] === undefined) return false;
-    if (!('conversationCreateCount' in value) || value['conversationCreateCount'] === undefined) return false;
-    if (!('voteCount' in value) || value['voteCount'] === undefined) return false;
-    if (!('accountCreatedCount' in value) || value['accountCreatedCount'] === undefined) return false;
-    if (!('userMentionSearch' in value) || value['userMentionSearch'] === undefined) return false;
-    if (!('hashTagSearch' in value) || value['hashTagSearch'] === undefined) return false;
-    if (!('gifSearchTrending' in value) || value['gifSearchTrending'] === undefined) return false;
-    if (!('gifSearch' in value) || value['gifSearch'] === undefined) return false;
-    if (!('apiCreditsUsed' in value) || value['apiCreditsUsed'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
-    if (!('billed' in value) || value['billed'] === undefined) return false;
-    if (!('ignored' in value) || value['ignored'] === undefined) return false;
-    if (!('apiErrorCount' in value) || value['apiErrorCount'] === undefined) return false;
     return true;
 }
 
@@ -172,24 +158,24 @@ export function APITenantDailyUsageFromJSONTyped(json: any, ignoreDiscriminator:
     return {
         
         'id': json['id'],
-        'tenantId': json['tenantId'],
+        'tenantId': json['tenantId'] == null ? undefined : json['tenantId'],
         'yearNumber': json['yearNumber'],
         'monthNumber': json['monthNumber'],
         'dayNumber': json['dayNumber'],
-        'commentFetchCount': json['commentFetchCount'],
-        'commentCreateCount': json['commentCreateCount'],
-        'conversationCreateCount': json['conversationCreateCount'],
-        'voteCount': json['voteCount'],
-        'accountCreatedCount': json['accountCreatedCount'],
-        'userMentionSearch': json['userMentionSearch'],
-        'hashTagSearch': json['hashTagSearch'],
-        'gifSearchTrending': json['gifSearchTrending'],
-        'gifSearch': json['gifSearch'],
-        'apiCreditsUsed': json['apiCreditsUsed'],
+        'commentFetchCount': json['commentFetchCount'] == null ? undefined : json['commentFetchCount'],
+        'commentCreateCount': json['commentCreateCount'] == null ? undefined : json['commentCreateCount'],
+        'conversationCreateCount': json['conversationCreateCount'] == null ? undefined : json['conversationCreateCount'],
+        'voteCount': json['voteCount'] == null ? undefined : json['voteCount'],
+        'accountCreatedCount': json['accountCreatedCount'] == null ? undefined : json['accountCreatedCount'],
+        'userMentionSearch': json['userMentionSearch'] == null ? undefined : json['userMentionSearch'],
+        'hashTagSearch': json['hashTagSearch'] == null ? undefined : json['hashTagSearch'],
+        'gifSearchTrending': json['gifSearchTrending'] == null ? undefined : json['gifSearchTrending'],
+        'gifSearch': json['gifSearch'] == null ? undefined : json['gifSearch'],
+        'apiCreditsUsed': json['apiCreditsUsed'] == null ? undefined : json['apiCreditsUsed'],
         'createdAt': (new Date(json['createdAt'])),
-        'billed': json['billed'],
-        'ignored': json['ignored'],
-        'apiErrorCount': json['apiErrorCount'],
+        'billed': json['billed'] == null ? undefined : json['billed'],
+        'ignored': json['ignored'] == null ? undefined : json['ignored'],
+        'apiErrorCount': json['apiErrorCount'] == null ? undefined : json['apiErrorCount'],
     };
 }
 

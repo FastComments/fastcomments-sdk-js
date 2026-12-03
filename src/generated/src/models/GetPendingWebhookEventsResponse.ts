@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { PendingCommentToSyncOutbound } from './PendingCommentToSyncOutbound';
+import type { APIPendingWebhookEvent } from './APIPendingWebhookEvent';
 import {
-    PendingCommentToSyncOutboundFromJSON,
-    PendingCommentToSyncOutboundFromJSONTyped,
-    PendingCommentToSyncOutboundToJSON,
-    PendingCommentToSyncOutboundToJSONTyped,
-} from './PendingCommentToSyncOutbound';
+    APIPendingWebhookEventFromJSON,
+    APIPendingWebhookEventFromJSONTyped,
+    APIPendingWebhookEventToJSON,
+    APIPendingWebhookEventToJSONTyped,
+} from './APIPendingWebhookEvent';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetPendingWebhookEventsResponse {
     status: APIStatus;
     /**
      * 
-     * @type {Array<PendingCommentToSyncOutbound>}
+     * @type {Array<APIPendingWebhookEvent>}
      * @memberof GetPendingWebhookEventsResponse
      */
-    pendingWebhookEvents: Array<PendingCommentToSyncOutbound>;
+    pendingWebhookEvents: Array<APIPendingWebhookEvent>;
 }
 
 
@@ -70,7 +70,7 @@ export function GetPendingWebhookEventsResponseFromJSONTyped(json: any, ignoreDi
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'pendingWebhookEvents': ((json['pendingWebhookEvents'] as Array<any>).map(PendingCommentToSyncOutboundFromJSON)),
+        'pendingWebhookEvents': ((json['pendingWebhookEvents'] as Array<any>).map(APIPendingWebhookEventFromJSON)),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetPendingWebhookEventsResponseToJSONTyped(value?: GetPendingWeb
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'pendingWebhookEvents': ((value['pendingWebhookEvents'] as Array<any>).map(PendingCommentToSyncOutboundToJSON)),
+        'pendingWebhookEvents': ((value['pendingWebhookEvents'] as Array<any>).map(APIPendingWebhookEventToJSON)),
     };
 }
 

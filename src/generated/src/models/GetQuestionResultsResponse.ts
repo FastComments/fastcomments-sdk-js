@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { APIQuestionResult } from './APIQuestionResult';
+import {
+    APIQuestionResultFromJSON,
+    APIQuestionResultFromJSONTyped,
+    APIQuestionResultToJSON,
+    APIQuestionResultToJSONTyped,
+} from './APIQuestionResult';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -20,13 +27,6 @@ import {
     APIStatusToJSON,
     APIStatusToJSONTyped,
 } from './APIStatus';
-import type { QuestionResult } from './QuestionResult';
-import {
-    QuestionResultFromJSON,
-    QuestionResultFromJSONTyped,
-    QuestionResultToJSON,
-    QuestionResultToJSONTyped,
-} from './QuestionResult';
 
 /**
  * 
@@ -42,10 +42,10 @@ export interface GetQuestionResultsResponse {
     status: APIStatus;
     /**
      * 
-     * @type {Array<QuestionResult>}
+     * @type {Array<APIQuestionResult>}
      * @memberof GetQuestionResultsResponse
      */
-    questionResults: Array<QuestionResult>;
+    questionResults: Array<APIQuestionResult>;
 }
 
 
@@ -70,7 +70,7 @@ export function GetQuestionResultsResponseFromJSONTyped(json: any, ignoreDiscrim
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'questionResults': ((json['questionResults'] as Array<any>).map(QuestionResultFromJSON)),
+        'questionResults': ((json['questionResults'] as Array<any>).map(APIQuestionResultFromJSON)),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetQuestionResultsResponseToJSONTyped(value?: GetQuestionResults
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'questionResults': ((value['questionResults'] as Array<any>).map(QuestionResultToJSON)),
+        'questionResults': ((value['questionResults'] as Array<any>).map(APIQuestionResultToJSON)),
     };
 }
 

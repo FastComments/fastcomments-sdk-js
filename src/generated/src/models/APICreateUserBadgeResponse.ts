@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { UserBadge } from './UserBadge';
-import {
-    UserBadgeFromJSON,
-    UserBadgeFromJSONTyped,
-    UserBadgeToJSON,
-    UserBadgeToJSONTyped,
-} from './UserBadge';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -27,6 +20,13 @@ import {
     APIStatusToJSON,
     APIStatusToJSONTyped,
 } from './APIStatus';
+import type { APIUserBadge } from './APIUserBadge';
+import {
+    APIUserBadgeFromJSON,
+    APIUserBadgeFromJSONTyped,
+    APIUserBadgeToJSON,
+    APIUserBadgeToJSONTyped,
+} from './APIUserBadge';
 
 /**
  * 
@@ -42,10 +42,10 @@ export interface APICreateUserBadgeResponse {
     status: APIStatus;
     /**
      * 
-     * @type {UserBadge}
+     * @type {APIUserBadge}
      * @memberof APICreateUserBadgeResponse
      */
-    userBadge: UserBadge;
+    userBadge: APIUserBadge;
     /**
      * 
      * @type {Array<string>}
@@ -76,7 +76,7 @@ export function APICreateUserBadgeResponseFromJSONTyped(json: any, ignoreDiscrim
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'userBadge': UserBadgeFromJSON(json['userBadge']),
+        'userBadge': APIUserBadgeFromJSON(json['userBadge']),
         'notes': json['notes'] == null ? undefined : json['notes'],
     };
 }
@@ -93,7 +93,7 @@ export function APICreateUserBadgeResponseToJSONTyped(value?: APICreateUserBadge
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'userBadge': UserBadgeToJSON(value['userBadge']),
+        'userBadge': APIUserBadgeToJSON(value['userBadge']),
         'notes': value['notes'],
     };
 }

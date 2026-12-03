@@ -3,7 +3,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **\_id** | **String** |  | [default to null] |
+| **id** | **String** |  | [default to null] |
 | **userId** | **String** |  | [optional] [default to null] |
 | **username** | **String** |  | [optional] [default to null] |
 | **resourceName** | **String** |  | [default to null] |

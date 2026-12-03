@@ -189,4 +189,27 @@ describe('FastComments SSO Integration Tests', () => {
       }), hasErrorStatus(401));
     });
   });
+
+  // Real records often lack optional fields.
+  describe('List responses', () => {
+    it('should type ids and dates the way the API returns them', async () => {
+      const { users } = await defaultApi.getSSOUsers({ tenantId: TENANT_ID });
+      assert.ok(users.length > 0);
+      assert.ok(users.every(user => user.id));
+
+      const { userBadgeProgresses } = await defaultApi.getUserBadgeProgressList({ tenantId: TENANT_ID });
+      assert.ok(userBadgeProgresses.length > 0);
+      assert.ok(userBadgeProgresses.every(progress => progress.id));
+      for (const { firstCommentDate } of userBadgeProgresses) {
+        assert.ok(firstCommentDate == null || typeof firstCommentDate === 'number');
+      }
+
+      const { tenantUsers } = await defaultApi.getTenantUsers({ tenantId: TENANT_ID });
+      assert.ok(tenantUsers.every(user => user.id));
+      const { tenantPackages } = await defaultApi.getTenantPackages({ tenantId: TENANT_ID });
+      assert.ok(tenantPackages.every(tenantPackage => tenantPackage.id));
+      const { notifications } = await defaultApi.getNotifications({ tenantId: TENANT_ID });
+      assert.ok(notifications.every(notification => notification.id));
+    });
+  });
 });

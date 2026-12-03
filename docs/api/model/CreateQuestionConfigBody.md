@@ -13,7 +13,7 @@
 | **defaultValue** | **Double** |  | [optional] [default to null] |
 | **labelNegative** | **String** |  | [optional] [default to null] |
 | **labelPositive** | **String** |  | [optional] [default to null] |
-| **customOptions** | [**List**](QuestionConfig_customOptions_inner.md) |  | [optional] [default to null] |
+| **customOptions** | [**List**](CreateQuestionConfigBody_customOptions_inner.md) |  | [optional] [default to null] |
 | **subQuestionIds** | **List** |  | [optional] [default to null] |
 | **alwaysShowSubQuestions** | **Boolean** |  | [optional] [default to null] |
 | **subQuestionConditions** | [**List**](SubQuestionCondition.md) | Show a sub-question only when this question&#39;s answer matches its rule. | [optional] [default to null] |

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { QuestionConfigCustomOptionsInner } from './QuestionConfigCustomOptionsInner';
+import type { CreateQuestionConfigBodyCustomOptionsInner } from './CreateQuestionConfigBodyCustomOptionsInner';
 import {
-    QuestionConfigCustomOptionsInnerFromJSON,
-    QuestionConfigCustomOptionsInnerFromJSONTyped,
-    QuestionConfigCustomOptionsInnerToJSON,
-    QuestionConfigCustomOptionsInnerToJSONTyped,
-} from './QuestionConfigCustomOptionsInner';
+    CreateQuestionConfigBodyCustomOptionsInnerFromJSON,
+    CreateQuestionConfigBodyCustomOptionsInnerFromJSONTyped,
+    CreateQuestionConfigBodyCustomOptionsInnerToJSON,
+    CreateQuestionConfigBodyCustomOptionsInnerToJSONTyped,
+} from './CreateQuestionConfigBodyCustomOptionsInner';
 import type { QuestionCondition } from './QuestionCondition';
 import {
     QuestionConditionFromJSON,
@@ -105,10 +105,10 @@ export interface CreateQuestionConfigBody {
     labelPositive?: string;
     /**
      * 
-     * @type {Array<QuestionConfigCustomOptionsInner>}
+     * @type {Array<CreateQuestionConfigBodyCustomOptionsInner>}
      * @memberof CreateQuestionConfigBody
      */
-    customOptions?: Array<QuestionConfigCustomOptionsInner>;
+    customOptions?: Array<CreateQuestionConfigBodyCustomOptionsInner>;
     /**
      * 
      * @type {Array<string>}
@@ -179,7 +179,7 @@ export function CreateQuestionConfigBodyFromJSONTyped(json: any, ignoreDiscrimin
         'defaultValue': json['defaultValue'] == null ? undefined : json['defaultValue'],
         'labelNegative': json['labelNegative'] == null ? undefined : json['labelNegative'],
         'labelPositive': json['labelPositive'] == null ? undefined : json['labelPositive'],
-        'customOptions': json['customOptions'] == null ? undefined : ((json['customOptions'] as Array<any>).map(QuestionConfigCustomOptionsInnerFromJSON)),
+        'customOptions': json['customOptions'] == null ? undefined : ((json['customOptions'] as Array<any>).map(CreateQuestionConfigBodyCustomOptionsInnerFromJSON)),
         'subQuestionIds': json['subQuestionIds'] == null ? undefined : json['subQuestionIds'],
         'alwaysShowSubQuestions': json['alwaysShowSubQuestions'] == null ? undefined : json['alwaysShowSubQuestions'],
         'subQuestionConditions': json['subQuestionConditions'] == null ? undefined : ((json['subQuestionConditions'] as Array<any>).map(SubQuestionConditionFromJSON)),
@@ -211,7 +211,7 @@ export function CreateQuestionConfigBodyToJSONTyped(value?: CreateQuestionConfig
         'defaultValue': value['defaultValue'],
         'labelNegative': value['labelNegative'],
         'labelPositive': value['labelPositive'],
-        'customOptions': value['customOptions'] == null ? undefined : ((value['customOptions'] as Array<any>).map(QuestionConfigCustomOptionsInnerToJSON)),
+        'customOptions': value['customOptions'] == null ? undefined : ((value['customOptions'] as Array<any>).map(CreateQuestionConfigBodyCustomOptionsInnerToJSON)),
         'subQuestionIds': value['subQuestionIds'],
         'alwaysShowSubQuestions': value['alwaysShowSubQuestions'],
         'subQuestionConditions': value['subQuestionConditions'] == null ? undefined : ((value['subQuestionConditions'] as Array<any>).map(SubQuestionConditionToJSON)),

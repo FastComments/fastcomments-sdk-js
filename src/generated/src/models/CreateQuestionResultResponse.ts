@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { APIQuestionResult } from './APIQuestionResult';
+import {
+    APIQuestionResultFromJSON,
+    APIQuestionResultFromJSONTyped,
+    APIQuestionResultToJSON,
+    APIQuestionResultToJSONTyped,
+} from './APIQuestionResult';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -20,13 +27,6 @@ import {
     APIStatusToJSON,
     APIStatusToJSONTyped,
 } from './APIStatus';
-import type { QuestionResult } from './QuestionResult';
-import {
-    QuestionResultFromJSON,
-    QuestionResultFromJSONTyped,
-    QuestionResultToJSON,
-    QuestionResultToJSONTyped,
-} from './QuestionResult';
 
 /**
  * 
@@ -42,10 +42,10 @@ export interface CreateQuestionResultResponse {
     status: APIStatus;
     /**
      * 
-     * @type {QuestionResult}
+     * @type {APIQuestionResult}
      * @memberof CreateQuestionResultResponse
      */
-    questionResult: QuestionResult;
+    questionResult: APIQuestionResult;
 }
 
 
@@ -70,7 +70,7 @@ export function CreateQuestionResultResponseFromJSONTyped(json: any, ignoreDiscr
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'questionResult': QuestionResultFromJSON(json['questionResult']),
+        'questionResult': APIQuestionResultFromJSON(json['questionResult']),
     };
 }
 
@@ -86,7 +86,7 @@ export function CreateQuestionResultResponseToJSONTyped(value?: CreateQuestionRe
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'questionResult': QuestionResultToJSON(value['questionResult']),
+        'questionResult': APIQuestionResultToJSON(value['questionResult']),
     };
 }
 

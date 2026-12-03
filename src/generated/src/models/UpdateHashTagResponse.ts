@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { TenantHashTag } from './TenantHashTag';
+import type { APIHashTag } from './APIHashTag';
 import {
-    TenantHashTagFromJSON,
-    TenantHashTagFromJSONTyped,
-    TenantHashTagToJSON,
-    TenantHashTagToJSONTyped,
-} from './TenantHashTag';
+    APIHashTagFromJSON,
+    APIHashTagFromJSONTyped,
+    APIHashTagToJSON,
+    APIHashTagToJSONTyped,
+} from './APIHashTag';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface UpdateHashTagResponse {
     status: APIStatus;
     /**
      * 
-     * @type {TenantHashTag}
+     * @type {APIHashTag}
      * @memberof UpdateHashTagResponse
      */
-    hashTag: TenantHashTag;
+    hashTag: APIHashTag;
 }
 
 
@@ -70,7 +70,7 @@ export function UpdateHashTagResponseFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'hashTag': TenantHashTagFromJSON(json['hashTag']),
+        'hashTag': APIHashTagFromJSON(json['hashTag']),
     };
 }
 
@@ -86,7 +86,7 @@ export function UpdateHashTagResponseToJSONTyped(value?: UpdateHashTagResponse |
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'hashTag': TenantHashTagToJSON(value['hashTag']),
+        'hashTag': APIHashTagToJSON(value['hashTag']),
     };
 }
 

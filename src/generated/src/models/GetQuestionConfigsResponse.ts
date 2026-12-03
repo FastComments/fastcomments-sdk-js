@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { QuestionConfig } from './QuestionConfig';
+import type { APIQuestionConfig } from './APIQuestionConfig';
 import {
-    QuestionConfigFromJSON,
-    QuestionConfigFromJSONTyped,
-    QuestionConfigToJSON,
-    QuestionConfigToJSONTyped,
-} from './QuestionConfig';
+    APIQuestionConfigFromJSON,
+    APIQuestionConfigFromJSONTyped,
+    APIQuestionConfigToJSON,
+    APIQuestionConfigToJSONTyped,
+} from './APIQuestionConfig';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetQuestionConfigsResponse {
     status: APIStatus;
     /**
      * 
-     * @type {Array<QuestionConfig>}
+     * @type {Array<APIQuestionConfig>}
      * @memberof GetQuestionConfigsResponse
      */
-    questionConfigs: Array<QuestionConfig>;
+    questionConfigs: Array<APIQuestionConfig>;
 }
 
 
@@ -70,7 +70,7 @@ export function GetQuestionConfigsResponseFromJSONTyped(json: any, ignoreDiscrim
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'questionConfigs': ((json['questionConfigs'] as Array<any>).map(QuestionConfigFromJSON)),
+        'questionConfigs': ((json['questionConfigs'] as Array<any>).map(APIQuestionConfigFromJSON)),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetQuestionConfigsResponseToJSONTyped(value?: GetQuestionConfigs
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'questionConfigs': ((value['questionConfigs'] as Array<any>).map(QuestionConfigToJSON)),
+        'questionConfigs': ((value['questionConfigs'] as Array<any>).map(APIQuestionConfigToJSON)),
     };
 }
 

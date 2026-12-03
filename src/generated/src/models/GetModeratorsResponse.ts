@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Moderator } from './Moderator';
+import type { APIModerator } from './APIModerator';
 import {
-    ModeratorFromJSON,
-    ModeratorFromJSONTyped,
-    ModeratorToJSON,
-    ModeratorToJSONTyped,
-} from './Moderator';
+    APIModeratorFromJSON,
+    APIModeratorFromJSONTyped,
+    APIModeratorToJSON,
+    APIModeratorToJSONTyped,
+} from './APIModerator';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetModeratorsResponse {
     status: APIStatus;
     /**
      * 
-     * @type {Array<Moderator>}
+     * @type {Array<APIModerator>}
      * @memberof GetModeratorsResponse
      */
-    moderators: Array<Moderator>;
+    moderators: Array<APIModerator>;
 }
 
 
@@ -70,7 +70,7 @@ export function GetModeratorsResponseFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'moderators': ((json['moderators'] as Array<any>).map(ModeratorFromJSON)),
+        'moderators': ((json['moderators'] as Array<any>).map(APIModeratorFromJSON)),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetModeratorsResponseToJSONTyped(value?: GetModeratorsResponse |
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'moderators': ((value['moderators'] as Array<any>).map(ModeratorToJSON)),
+        'moderators': ((value['moderators'] as Array<any>).map(APIModeratorToJSON)),
     };
 }
 

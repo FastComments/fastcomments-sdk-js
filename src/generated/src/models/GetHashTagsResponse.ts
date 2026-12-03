@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { TenantHashTag } from './TenantHashTag';
+import type { APIHashTag } from './APIHashTag';
 import {
-    TenantHashTagFromJSON,
-    TenantHashTagFromJSONTyped,
-    TenantHashTagToJSON,
-    TenantHashTagToJSONTyped,
-} from './TenantHashTag';
+    APIHashTagFromJSON,
+    APIHashTagFromJSONTyped,
+    APIHashTagToJSON,
+    APIHashTagToJSONTyped,
+} from './APIHashTag';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetHashTagsResponse {
     status: APIStatus;
     /**
      * 
-     * @type {Array<TenantHashTag>}
+     * @type {Array<APIHashTag>}
      * @memberof GetHashTagsResponse
      */
-    hashTags: Array<TenantHashTag>;
+    hashTags: Array<APIHashTag>;
 }
 
 
@@ -70,7 +70,7 @@ export function GetHashTagsResponseFromJSONTyped(json: any, ignoreDiscriminator:
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'hashTags': ((json['hashTags'] as Array<any>).map(TenantHashTagFromJSON)),
+        'hashTags': ((json['hashTags'] as Array<any>).map(APIHashTagFromJSON)),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetHashTagsResponseToJSONTyped(value?: GetHashTagsResponse | nul
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'hashTags': ((value['hashTags'] as Array<any>).map(TenantHashTagToJSON)),
+        'hashTags': ((value['hashTags'] as Array<any>).map(APIHashTagToJSON)),
     };
 }
 

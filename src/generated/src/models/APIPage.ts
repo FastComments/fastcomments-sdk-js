@@ -54,7 +54,7 @@ export interface APIPage {
      * @type {string}
      * @memberof APIPage
      */
-    title: string;
+    title?: string | null;
     /**
      * 
      * @type {string}
@@ -82,7 +82,6 @@ export function instanceOfAPIPage(value: object): value is APIPage {
     if (!('rootCommentCount' in value) || value['rootCommentCount'] === undefined) return false;
     if (!('commentCount' in value) || value['commentCount'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
-    if (!('title' in value) || value['title'] === undefined) return false;
     if (!('urlId' in value) || value['urlId'] === undefined) return false;
     if (!('id' in value) || value['id'] === undefined) return false;
     return true;
@@ -103,7 +102,7 @@ export function APIPageFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
         'rootCommentCount': json['rootCommentCount'],
         'commentCount': json['commentCount'],
         'createdAt': (new Date(json['createdAt'])),
-        'title': json['title'],
+        'title': json['title'] == null ? undefined : json['title'],
         'url': json['url'] == null ? undefined : json['url'],
         'urlId': json['urlId'],
         'id': json['id'],

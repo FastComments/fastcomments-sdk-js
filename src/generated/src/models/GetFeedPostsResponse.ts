@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { FeedPost } from './FeedPost';
+import type { APIFeedPost } from './APIFeedPost';
 import {
-    FeedPostFromJSON,
-    FeedPostFromJSONTyped,
-    FeedPostToJSON,
-    FeedPostToJSONTyped,
-} from './FeedPost';
+    APIFeedPostFromJSON,
+    APIFeedPostFromJSONTyped,
+    APIFeedPostToJSON,
+    APIFeedPostToJSONTyped,
+} from './APIFeedPost';
 import type { APIStatus } from './APIStatus';
 import {
     APIStatusFromJSON,
@@ -42,10 +42,10 @@ export interface GetFeedPostsResponse {
     status: APIStatus;
     /**
      * 
-     * @type {Array<FeedPost>}
+     * @type {Array<APIFeedPost>}
      * @memberof GetFeedPostsResponse
      */
-    feedPosts: Array<FeedPost>;
+    feedPosts: Array<APIFeedPost>;
 }
 
 
@@ -70,7 +70,7 @@ export function GetFeedPostsResponseFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
         'status': APIStatusFromJSON(json['status']),
-        'feedPosts': ((json['feedPosts'] as Array<any>).map(FeedPostFromJSON)),
+        'feedPosts': ((json['feedPosts'] as Array<any>).map(APIFeedPostFromJSON)),
     };
 }
 
@@ -86,7 +86,7 @@ export function GetFeedPostsResponseToJSONTyped(value?: GetFeedPostsResponse | n
     return {
         
         'status': APIStatusToJSON(value['status']),
-        'feedPosts': ((value['feedPosts'] as Array<any>).map(FeedPostToJSON)),
+        'feedPosts': ((value['feedPosts'] as Array<any>).map(APIFeedPostToJSON)),
     };
 }
 
